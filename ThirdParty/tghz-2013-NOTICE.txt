@@ -1,0 +1,22 @@
+Standard: 《通用规范汉字表》(Table of General Standard Chinese Characters, GF 0011-2013) & Unicode Unihan CJK Ideographs
+Promulgated by: State Council of the People's Republic of China (国发〔2013〕23号),
+Ministry of Education & State Language Commission (教育部、国家语言文字工作委员会)
+Official Publication: https://www.gov.cn/zwgk/2013-08/19/content_2469793.htm
+Status: Public National Language & Script Standard (公有领域国家规范标准)
+
+Structure and Usage in Mosto键盘:
+- Full 27,940-character iOS-renderable Chinese character inventory built on the graded 8,105-character
+  national standard base embedded in `Keyboard/Resources/lexicon.bin` (`XHLX v4` with 4-byte-aligned `"TGHZ"` metadata table):
+  * Level 1 (一级字表 · 常用字): 3,500 characters (#0001–#3500)
+  * Level 2 (二级字表 · 次常用字): 3,000 characters (#3501–#6500)
+  * Level 3 (三级字表 · 专门用字): 1,605 characters (#6501–#8105)
+  * Extended Unihan CJK Unified Ideographs (tier 0): 19,835 iOS PingFang-renderable characters across
+    BMP, Extension A, and Extensions B–I (covering personal/household names, regional dialect characters,
+    chemical elements, and archaic characters across all 414 canonical Mandarin syllables, with unrenderable
+    tofu glyphs excluded at build time).
+- Multi-character lexicon (`2..4` characters in main table, 343,500 total entries, plus zero-copy `"PHRS"`
+  block with 4,325 4–15 character idioms/proverbs/spoken phrases and 18,179 couplet/xiehouyu continuations)
+  composed of normative dictionary headwords, all 30,895 authoritative idioms, 2016–2026 settled era vocabulary,
+  national geography, healthcare, consumer & civic terms, and polyphone dual-readings.
+- Longer phrases and sentences are segmented dynamically on-device via `1..4`-character Viterbi
+  decoding with the compact 8-bit quantized `Mosto::GramV2` language model (`Keyboard/Resources/grammar.gram`).

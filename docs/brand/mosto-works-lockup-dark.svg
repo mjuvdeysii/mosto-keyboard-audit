@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-label="磨石工坊 Mosto Works — 正式版 T1 温润雕石半粗无衬线横版锁图（暗夜版）">
+  <defs>
+    <clipPath id="t1d-sq"><path d="M 100 0 C 187.1 0 200 12.9 200 100 C 200 187.1 187.1 200 100 200 C 12.9 200 0 187.1 0 100 C 0 12.9 12.9 0 100 0 Z"/></clipPath>
+    <clipPath id="t1d-bd"><path d="M 239 738 C 204.2 738 176 709.8 176 675 L 176 474 C 176 340 264 268 378 268 C 470 268 544 312 588 381.4 A 186 186 0 1 1 454 560 L 454 474 C 454 418.8 420 374 378 374 C 336 374 302 418.8 302 474 L 302 675 C 302 709.8 273.8 738 239 738 Z M 640 480 A 80 80 0 1 0 640 640 A 80 80 0 1 0 640 480 Z" clip-rule="evenodd"/></clipPath>
+    <clipPath id="t1d-hl"><circle cx="640" cy="560" r="80"/></clipPath>
+    <linearGradient id="t1d-m2o" x1="0.16" y1="0.62" x2="0.84" y2="0.44"><stop offset="0%" stop-color="#84B472" stop-opacity="0.92"/><stop offset="34%" stop-color="#689B75" stop-opacity="0.92"/><stop offset="62%" stop-color="#4D81A8" stop-opacity="0.94"/><stop offset="100%" stop-color="#4E78DA" stop-opacity="0.95"/></linearGradient>
+    <linearGradient id="t1d-rim" x1="0.12" y1="0.06" x2="0.88" y2="0.94"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/><stop offset="30%" stop-color="#D8FFF0" stop-opacity="0.52"/><stop offset="56%" stop-color="#FFFFFF" stop-opacity="0.08"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.68"/></linearGradient>
+    <radialGradient id="t1d-mosto" cx="0.35" cy="0.29" r="0.74"><stop offset="0%" stop-color="#A884FF"/><stop offset="50%" stop-color="#7E56E6"/><stop offset="100%" stop-color="#512FA8"/></radialGradient>
+    <radialGradient id="t1d-bead" cx="0.36" cy="0.32" r="0.68"><stop offset="0%" stop-color="#FFFCE6"/><stop offset="46%" stop-color="#FFD268"/><stop offset="100%" stop-color="#DE9422"/></radialGradient>
+  </defs>
+
+  <g transform="translate(24, 25)" clip-path="url(#t1d-sq)">
+    <rect width="200" height="200" fill="#131D1E"/>
+    <g transform="scale(0.1953125)">
+      <path d="M 239 738 C 204.2 738 176 709.8 176 675 L 176 474 C 176 340 264 268 378 268 C 470 268 544 312 588 381.4 A 186 186 0 1 1 454 560 L 454 474 C 454 418.8 420 374 378 374 C 336 374 302 418.8 302 474 L 302 675 C 302 709.8 273.8 738 239 738 Z M 640 480 A 80 80 0 1 0 640 640 A 80 80 0 1 0 640 480 Z" fill="url(#t1d-m2o)" fill-rule="evenodd"/>
+      <g clip-path="url(#t1d-bd)"><path d="M 239 738 C 204.2 738 176 709.8 176 675 L 176 474 C 176 340 264 268 378 268 C 470 268 544 312 588 381.4 A 186 186 0 1 1 454 560 L 454 474 C 454 418.8 420 374 378 374 C 336 374 302 418.8 302 474 L 302 675 C 302 709.8 273.8 738 239 738 Z M 640 480 A 80 80 0 1 0 640 640 A 80 80 0 1 0 640 480 Z" fill="none" stroke="url(#t1d-rim)" stroke-width="13"/></g>
+      <g clip-path="url(#t1d-hl)"><circle cx="640" cy="560" r="80" fill="url(#t1d-mosto)"/><circle cx="640" cy="560" r="80" fill="none" stroke="url(#t1d-rim)" stroke-width="9"/></g>
+      <circle cx="640" cy="560" r="30.5" fill="url(#t1d-bead)"/>
+      <circle cx="630" cy="549" r="7.5" fill="#FFFFFF" fill-opacity="0.86"/>
+    </g>
+    <path d="M 100 1 C 186.5 1 199 13.5 199 100 C 199 186.5 186.5 199 100 199 C 13.5 199 1 186.5 1 100 C 1 13.5 13.5 1 100 1 Z" fill="none" stroke="#E6FFF4" stroke-opacity="0.24" stroke-width="1.6"/>
+  </g>
+
+  <g fill="none" stroke="#EEF5F1" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(268, 42) scale(1.10)">
+      <path d="M 53 7 L 54 13" stroke-width="9.4"/>
+      <path d="M 16 17 L 91 17" stroke-width="8.6"/>
+      <path d="M 18 17 L 18 48 C 18 68 13 84 6 95" stroke-width="9.4"/>
+      <path d="M 28 34 L 52 34" stroke-width="7.8"/>
+      <path d="M 41 24 L 41 55" stroke-width="8.4"/>
+      <path d="M 41 34 C 37 42 32 48 26 52" stroke-width="7.6"/>
+      <path d="M 43 40 L 51 47" stroke-width="7.6"/>
+      <path d="M 60 34 L 87 34" stroke-width="7.8"/>
+      <path d="M 73 23 L 73 55" stroke-width="8.4"/>
+      <path d="M 73 34 C 69 42 64 48 58 52" stroke-width="7.6"/>
+      <path d="M 74 36 C 79 43 84 48 91 52" stroke-width="7.6"/>
+      <path d="M 27 64 L 90 64" stroke-width="8.4"/>
+      <path d="M 49 64 C 44 74 36 83 25 90" stroke-width="8.4"/>
+      <rect x="45" y="74" width="41" height="20" rx="5" ry="5" stroke-width="8.2"/>
+    </g>
+    <g transform="translate(403, 42) scale(1.10)">
+      <path d="M 10 17 L 92 17" stroke-width="9.4"/>
+      <path d="M 45 17 C 39 40 27 59 10 73" stroke-width="9.8"/>
+      <rect x="35" y="48" width="51" height="42" rx="9" ry="9" stroke-width="9.4"/>
+    </g>
+    <g transform="translate(539, 42) scale(1.10)">
+      <path d="M 16 18 L 84 18" stroke-width="9.4"/>
+      <path d="M 50 18 L 50 86" stroke-width="10.4"/>
+      <path d="M 8 86 L 92 86" stroke-width="9.6"/>
+    </g>
+    <g transform="translate(674, 42) scale(1.10)">
+      <path d="M 9 39 L 34 39" stroke-width="8.6"/>
+      <path d="M 22 15 L 22 74" stroke-width="9.6"/>
+      <path d="M 8 79 L 36 69" stroke-width="8.8"/>
+      <path d="M 64 11 L 66 20" stroke-width="9.4"/>
+      <path d="M 40 28 L 93 28" stroke-width="9.0"/>
+      <path d="M 64 28 C 61 52 52 75 36 92" stroke-width="9.6"/>
+      <path d="M 61 48 L 86 48 C 88 48 89 50 89 53 C 88 70 85 83 80 89 C 77 92 73 92 67 90" stroke-width="9.2"/>
+    </g>
+  </g>
+
+  <g transform="translate(272, 174)" fill="none" stroke="#A3BEB4" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 2 35 L 2 3 L 17 22 L 32 3 L 32 35"/>
+    <circle cx="71" cy="19" r="15.5"/>
+    <path d="M 131 9 C 129 4.8 124.8 3 119 3 C 112.5 3 108 6.6 108 11.4 C 108 16 112 18.2 119.5 19.7 C 127 21.3 132 23.8 132 29 C 132 34 127 36.5 119.5 36.5 C 113 36.5 108.5 34 106.5 29.6"/>
+    <path d="M 155 3 L 183 3 M 169 3 L 169 35"/>
+    <circle cx="220.5" cy="19" r="15.5"/>
+    <path d="M 268 3 L 276 35 L 285 13 L 294 35 L 302 3"/>
+    <circle cx="341" cy="19" r="15.5"/>
+    <path d="M 381 35 L 381 3 L 395 3 C 401.5 3 405.5 6.6 405.5 12 C 405.5 17.4 401.5 21 395 21 L 381 21 M 394 21 L 406.5 35"/>
+    <path d="M 431 3 L 431 35 M 456 3 L 435 20 L 457 35"/>
+    <path d="M 505 9 C 503 4.8 498.8 3 493 3 C 486.5 3 482 6.6 482 11.4 C 482 16 486 18.2 493.5 19.7 C 501 21.3 506 23.8 506 29 C 506 34 501 36.5 493.5 36.5 C 487 36.5 482.5 34 480.5 29.6"/>
+  </g>
+</svg>

@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="磨石工坊 Mosto Works — 正式版日光主标（BG5 晨雾青瓷液态玻璃）">
+  <defs>
+    <clipPath id="sq-pro-day">
+      <path d="M 512 0 C 958 0 1024 66 1024 512 C 1024 958 958 1024 512 1024 C 66 1024 0 958 0 512 C 0 66 66 0 512 0 Z"/>
+    </clipPath>
+    <clipPath id="bd-pro-day">
+      <path d="M 239 738 C 204.2 738 176 709.8 176 675 L 176 474 C 176 340 264 268 378 268 C 470 268 544 312 588 381.4 A 186 186 0 1 1 454 560 L 454 474 C 454 418.8 420 374 378 374 C 336 374 302 418.8 302 474 L 302 675 C 302 709.8 273.8 738 239 738 Z M 640 480 A 80 80 0 1 0 640 640 A 80 80 0 1 0 640 480 Z" clip-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="hl-pro-day">
+      <circle cx="640" cy="560" r="80"/>
+    </clipPath>
+
+    <linearGradient id="glaze-base" x1="0.14" y1="0.02" x2="0.86" y2="0.98">
+      <stop offset="0%" stop-color="#EFF9F3"/>
+      <stop offset="46%" stop-color="#D5E9DD"/>
+      <stop offset="100%" stop-color="#AFCEBC"/>
+    </linearGradient>
+    <radialGradient id="glaze-keylight" cx="0.22" cy="0.14" r="0.74">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.84"/>
+      <stop offset="42%" stop-color="#F7FFF9" stop-opacity="0.24"/>
+      <stop offset="78%" stop-color="#D2E8DA" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4B7B64" stop-opacity="0.18"/>
+    </radialGradient>
+    <radialGradient id="glaze-warm-kiss" cx="0.64" cy="0.58" r="0.34">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFF5D6" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="celadon-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.18" numOctaves="3" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="m"/>
+      <feComponentTransfer in="m" result="s">
+        <feFuncA type="linear" slope="0.032"/>
+      </feComponentTransfer>
+      <feComposite in="s" in2="SourceGraphic" operator="atop"/>
+    </filter>
+
+    <linearGradient id="caustic-body" x1="0.16" y1="0.62" x2="0.84" y2="0.44">
+      <stop offset="0%" stop-color="#649D58" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#2D6BA2" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#6746D6" stop-opacity="0.32"/>
+    </linearGradient>
+    <radialGradient id="caustic-gold" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFD268" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#FFD268" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="m2o-glass" x1="0.16" y1="0.62" x2="0.84" y2="0.44">
+      <stop offset="0%" stop-color="#4A7643" stop-opacity="0.87"/>
+      <stop offset="34%" stop-color="#38684F" stop-opacity="0.88"/>
+      <stop offset="62%" stop-color="#214D78" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#19367D" stop-opacity="0.92"/>
+    </linearGradient>
+
+    <linearGradient id="glass-veil" x1="0.18" y1="0.04" x2="0.82" y2="0.96">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.50"/>
+      <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="84%" stop-color="#D4FFE8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.44"/>
+    </linearGradient>
+
+    <linearGradient id="glass-depth" x1="0.82" y1="0.92" x2="0.18" y2="0.08">
+      <stop offset="0%" stop-color="#0A1B38" stop-opacity="0.32"/>
+      <stop offset="44%" stop-color="#0A1B38" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="glass-rim" x1="0.12" y1="0.06" x2="0.88" y2="0.94">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="24%" stop-color="#E8FFF4" stop-opacity="0.64"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="80%" stop-color="#D8F9E8" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.86"/>
+    </linearGradient>
+
+    <linearGradient id="glass-micro-rim" x1="0.10" y1="0.04" x2="0.55" y2="0.55">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="sq-bevel" x1="0.10" y1="0.04" x2="0.90" y2="0.96">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/>
+      <stop offset="36%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="70%" stop-color="#487260" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#EAFFF4" stop-opacity="0.54"/>
+    </linearGradient>
+
+    <radialGradient id="mosto-crystal" cx="0.34" cy="0.28" r="0.74">
+      <stop offset="0%" stop-color="#9E78FF"/>
+      <stop offset="48%" stop-color="#6F45D8"/>
+      <stop offset="100%" stop-color="#45229C"/>
+    </radialGradient>
+
+    <radialGradient id="lamp-scatter" cx="0.53" cy="0.53" r="0.52">
+      <stop offset="0%" stop-color="#FFEC9E" stop-opacity="0.84"/>
+      <stop offset="44%" stop-color="#FFC75A" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFC75A" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="mosto-rim" x1="0.15" y1="0.10" x2="0.85" y2="0.90">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFE09A" stop-opacity="0.62"/>
+    </linearGradient>
+
+    <radialGradient id="bead-corona" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFE89C" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#FFE89C" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bead-pearl" cx="0.36" cy="0.32" r="0.68">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="46%" stop-color="#FFCE60"/>
+      <stop offset="100%" stop-color="#DA8E1A"/>
+    </radialGradient>
+
+    <radialGradient id="bead-catch" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="caustic-blur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="float-shadow" x="-18%" y="-18%" width="136%" height="142%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#143628" flood-opacity="0.21"/>
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#122B38" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#sq-pro-day)">
+    <g filter="url(#celadon-grain)">
+      <rect width="1024" height="1024" fill="url(#glaze-base)"/>
+      <rect width="1024" height="1024" fill="url(#glaze-keylight)"/>
+      <rect width="1024" height="1024" fill="url(#glaze-warm-kiss)"/>
+    </g>
+
+    <g filter="url(#caustic-blur)" transform="translate(6, 26)">
+      <path d="M 239 738 C 204.2 738 176 709.8 176 675 L 176 474 C 176 340 264 268 378 268 C 470 268 544 312 588 381.4 A 186 186 0 1 1 454 560 L 454 474 C 454 418.8 420 374 378 374 C 336 374 302 418.8 302 474 L 302 675 C 302 709.8 273.8 738 239 738 Z" fill="url(#caustic-body)"/>
+      <circle cx="642" cy="568" r="68" fill="url(#caustic-gold)"/>
+    </g>
+
+    <g filter="url(#float-shadow)">
+      <path d="M 239 738 C 204.2 738 176 709.8 176 675 L 176 474 C 176 340 264 268 378 268 C 470 268 544 312 588 381.4 A 186 186 0 1 1 454 560 L 454 474 C 454 418.8 420 374 378 374 C 336 374 302 418.8 302 474 L 302 675 C 302 709.8 273.8 738 239 738 Z M 640 480 A 80 80 0 1 0 640 640 A 80 80 0 1 0 640 480 Z" fill="url(#m2o-glass)" fill-rule="evenodd"/>
+    </g>
+
+    <g clip-path="url(#bd-pro-day)">
+      <rect x="160" y="250" width="700" height="520" fill="url(#glass-veil)"/>
+      <path d="M 239 738 C 204.2 738 176 709.8 176 675 L 176 474 C 176 340 264 268 378 268 C 470 268 544 312 588 381.4 A 186 186 0 1 1 454 560 L 454 474 C 454 418.8 420 374 378 374 C 336 374 302 418.8 302 474 L 302 675 C 302 709.8 273.8 738 239 738 Z M 640 480 A 80 80 0 1 0 640 640 A 80 80 0 1 0 640 480 Z" fill="none" stroke="url(#glass-depth)" stroke-width="30"/>
+      <path d="M 239 738 C 204.2 738 176 709.8 176 675 L 176 474 C 176 340 264 268 378 268 C 470 268 544 312 588 381.4 A 186 186 0 1 1 454 560 L 454 474 C 454 418.8 420 374 378 374 C 336 374 302 418.8 302 474 L 302 675 C 302 709.8 273.8 738 239 738 Z M 640 480 A 80 80 0 1 0 640 640 A 80 80 0 1 0 640 480 Z" fill="none" stroke="url(#glass-rim)" stroke-width="11"/>
+      <path d="M 239 738 C 204.2 738 176 709.8 176 675 L 176 474 C 176 340 264 268 378 268 C 470 268 544 312 588 381.4 A 186 186 0 1 1 454 560 L 454 474 C 454 418.8 420 374 378 374 C 336 374 302 418.8 302 474 L 302 675 C 302 709.8 273.8 738 239 738 Z" fill="none" stroke="url(#glass-micro-rim)" stroke-width="3.5"/>
+    </g>
+
+    <g clip-path="url(#hl-pro-day)">
+      <circle cx="640" cy="560" r="80" fill="url(#mosto-crystal)"/>
+      <circle cx="640" cy="560" r="72" fill="url(#lamp-scatter)"/>
+      <circle cx="640" cy="560" r="80" fill="none" stroke="url(#mosto-rim)" stroke-width="7.5"/>
+    </g>
+
+    <circle cx="640" cy="560" r="39" fill="url(#bead-corona)"/>
+    <circle cx="640" cy="560" r="30.5" fill="url(#bead-pearl)"/>
+    <circle cx="630" cy="549" r="8.5" fill="url(#bead-catch)"/>
+
+    <path d="M 512 4 C 954 4 1020 70 1020 512 C 1020 954 954 1020 512 1020 C 70 1020 4 954 4 512 C 4 70 70 4 512 4 Z" fill="none" stroke="url(#sq-bevel)" stroke-width="8"/>
+    <path d="M 512 1 C 957 1 1023 67 1023 512 C 1023 957 957 1023 512 1023 C 67 1023 1 957 1 512 C 1 67 67 1 512 1 Z" fill="none" stroke="#3B6352" stroke-opacity="0.16" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · Mosto键盘</title>
+<link rel="canonical" href="https://mostoworks.com/keyboard/privacy.html">
+<link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark.svg" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --bg:#EFEFF2;
+  --surface:#FFFFFF;
+  --surface-muted:#E4E5E9;
+  --ink:#111317;
+  --sub:#525760;
+  --line:#D1D4DA;
+  --accent:#1C2026;
+  --on-accent:#FFFFFF;
+  --steel:#3A4656;
+  --bronze:#6C5A3C;
+  --shadow:0 8px 24px rgba(17,19,23,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0D0E11;
+    --surface:#16181D;
+    --surface-muted:#21242B;
+    --ink:#F2F3F5;
+    --sub:#9298A3;
+    --line:rgba(255,255,255,.11);
+    --accent:#E6E8EC;
+    --on-accent:#0E1014;
+    --steel:#98A6B8;
+    --bronze:#C4AE88;
+    --shadow:0 12px 32px rgba(0,0,0,.38);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#EFEFF2;
+  --surface:#FFFFFF;
+  --surface-muted:#E4E5E9;
+  --ink:#111317;
+  --sub:#525760;
+  --line:#D1D4DA;
+  --accent:#1C2026;
+  --on-accent:#FFFFFF;
+  --steel:#3A4656;
+  --bronze:#6C5A3C;
+  --shadow:0 8px 24px rgba(17,19,23,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#0D0E11;
+  --surface:#16181D;
+  --surface-muted:#21242B;
+  --ink:#F2F3F5;
+  --sub:#9298A3;
+  --line:rgba(255,255,255,.11);
+  --accent:#E6E8EC;
+  --on-accent:#0E1014;
+  --steel:#98A6B8;
+  --bronze:#C4AE88;
+  --shadow:0 12px 32px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Text",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:var(--ink)}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1040px;
+  margin:0 auto;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  color:var(--ink);
+  text-decoration:none;
+  letter-spacing:-.01em;
+}
+.brand picture,.brand img{
+  display:block;
+  width:24px;
+  height:24px;
+  border-radius:6px;
+}
+nav{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  font-size:14px;
+  font-weight:500;
+}
+nav a{color:var(--sub);text-decoration:none}
+nav a:hover,nav a[aria-current="page"]{color:var(--ink);text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+.narrow{max-width:780px}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:11px 20px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none;
+  transition:transform .15s ease,opacity .15s ease;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-secondary{background:var(--surface-muted);color:var(--ink);border:1px solid var(--line)}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 11px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  background:var(--surface-muted);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.theme-pill{
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+footer{
+  margin-top:48px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+  color:var(--sub);
+  font-size:13px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.footer-brand{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.footer-brand picture,.footer-brand img{
+  display:block;
+  height:22px;
+  width:auto;
+}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{color:var(--sub);text-decoration:none}
+.footer-links a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.001ms!important}}
+
+.doc-head{margin-bottom:20px}
+.doc-head h1{font-size:28px;line-height:1.25;margin:10px 0 6px;letter-spacing:-.02em}
+.doc-meta{font-size:13.5px;color:var(--sub)}
+.doc-section{margin-bottom:16px}
+.doc-section h2{font-size:17px;margin:0 0 10px;letter-spacing:-.01em}
+.doc-section p{margin:0 0 10px;color:var(--ink);font-size:15px}
+.doc-section p:last-child{margin-bottom:0}
+.doc-section ul{margin:0 0 10px;padding-left:20px}
+.doc-section li{margin:8px 0;font-size:14.5px;word-break:break-word}
+.license-pre{margin:10px 0 0;padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink);overflow-x:auto}
+.oss-grid{display:grid;gap:12px;margin:14px 0}
+.oss-card{padding:15px 16px;border-radius:13px;background:var(--bg);border:1px solid var(--line)}
+.oss-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.oss-name{font-weight:700;font-size:15px;color:var(--ink)}
+.oss-meta{margin-top:3px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--sub)}
+.oss-summary{margin:9px 0 11px!important;font-size:13.5px!important;line-height:1.65;color:var(--sub)!important}
+.oss-links{display:flex;gap:8px;flex-wrap:wrap}
+.oss-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:600;text-decoration:none}
+.oss-chip:hover{border-color:var(--ink);text-decoration:none}
+.license-drawer{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:11px 14px;margin:10px 0}
+.license-drawer summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;font-weight:600;color:var(--ink)}
+.license-drawer summary::-webkit-details-marker{display:none}
+.license-drawer-title{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.license-idx{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--surface-muted);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--ink)}
+.actions{display:grid;gap:10px;margin-top:20px}
+.action-card{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+  color:var(--ink);text-decoration:none;
+}
+.action-card:hover{text-decoration:none;border-color:var(--ink)}
+.action-title{font-weight:600;font-size:15px}
+.action-sub{font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><picture><source srcset="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-mark.svg" alt="磨石工坊 · Mosto Works" width="24" height="24"></picture><span>Mosto键盘</span></a><nav><a href="https://mostoworks.com/" style="font-weight:600;color:var(--ink)">← 磨石工坊</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="index.html#support">官方支持</a><a href="privacy.html" aria-current="page">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">致谢与合规</a></nav></div></header>
+<main class="wrap narrow">
+  <div class="doc-head">
+    <span class="pill">磨石工坊 · Mosto键盘 官方文档</span>
+    <h1>隐私政策</h1>
+    <div class="doc-meta">生效日期：2026 年 12 月 1 日</div>
+  </div>
+  <section class="card doc-section"><h2>一、适用范围与运营主体</h2><p>本隐私政策适用于 iOS 应用「Mosto键盘」及其配套系统键盘扩展（以下合称“本应用”）。本应用由独立厂牌「磨石工坊 · Mosto Works」（具体运营与开发者主体以 Apple App Store 商品页公示信息为准）开发与维护，官方联系邮箱为 support@mostoworks.com，隐私合规专席邮箱为 privacy@mostoworks.com（官方网站与支持入口见文末卡片）。</p><p>本应用无需注册账号，不包含广告、数据统计分析、崩溃上报或任何第三方追踪 SDK。依据《中华人民共和国个人信息保护法》及《常见类型移动互联网应用程序必要个人信息范围规定》，输入法类基本功能服务无需提供任何个人信息即可完整使用。</p></section>
+  <section class="card doc-section"><h2>二、键盘扩展全程离线，伴侣应用零追踪</h2><p>Mosto键盘系统扩展（.appex）100% 在你的设备本地运行：不发起任何网络请求，不读取剪贴板、通讯录、相册、定位或其他应用数据。你在任何应用内输入的文字内容，开发者均无法获取。</p><p>系统文本替换按需只读：键盘扩展仅在本机调用 Apple 系统接口 requestSupplementaryLexicon（UILexicon，60 秒轻节流）读取你自行设置的 iOS 系统文本替换快捷短语，且严格过滤仅保留“快捷码与替换文本不同”的短语条目（自动忽略无快捷码的通讯录人名项），仅暂存于运行内存用于候选匹配，绝不写入磁盘或上传。</p><p>伴侣应用同样为纯本地单机工具：不自建后台服务器，不内嵌外部网页浏览器，也不采集或上传任何个人信息；可选的非消耗型应用内购买（Mosto Pro）完全由 Apple 系统级 StoreKit 服务代办并在设备端本地验签，开发者不接触任何支付账户信息；启用引导仅提供打开本机 iOS“系统设置”的本地跳转，全部隐私政策、用户协议与第三方开放数据许可原文均已完整离线内置于本应用内。</p><p>本应用不含任何生成式人工智能（AI）或大语言模型功能，也不接入云端推理服务；所有候选排序、触点纠错与词语联想均由本机内置词库与静态统计语言模型完成。</p></section>
+  <section class="card doc-section"><h2>三、仅保存在本机私有容器的数据清单</h2><p>键盘扩展与伴侣应用彼此独立存放于各自的系统私有沙盒容器内，绝不跨应用读取用户输入。以下轻量记录仅保存于当前设备本地，直至你手动清除或卸载应用：</p><ul><li>键盘学习记录（键盘扩展本机空间）：你主动选过的词组与双词衔接偏好，用于让常用表达排在更靠前的位置；</li><li>触点偏移习惯（键盘扩展本机空间）：按键落点的本机统计偏移，用于优化全拼、九宫格与可选双拼方案的纠错准度；</li><li>键盘偏好与常用表情（键盘扩展本机空间）：输入方案（全拼 / 可选双拼）、九宫格/全键盘开关、单手模式、外观偏好、异常启动保护计数与最近使用的表情/颜文字；</li><li>伴侣应用验证与买断状态（伴侣应用本机空间）：仅记录你是否已在伴侣应用内完成真机试打验证及系统 StoreKit 本地验签通过的 Mosto Pro 解锁标记（纯本机自有偏好，不读取系统其他应用数据，也不接触任何键盘输入内容）。</li></ul><p>如你在 iOS 系统设置中开启了 iCloud 云备份或整机本地备份，上述设备数据可能随系统整机备份一并保存，由 Apple 按照对应系统隐私条款处理。</p></section>
+  <section class="card doc-section"><h2>四、系统权限说明</h2><ul><li>“允许完全访问”（可选）：iOS 为第三方键盘提供的系统开关。本应用仅在开启后用于播放按键震动反馈与系统按键声效；不开启也能完整使用全拼、九宫格、可选双拼、触点纠错、候选网格与词语联想等全部核心功能。即便开启，键盘扩展依然零联网、零读取剪贴板。</li><li>未申请敏感权限：本应用不申请定位、相机、麦克风、通讯录、照片图库、蓝牙、日历、通知或剪贴板读取权限。</li></ul></section>
+  <section class="card doc-section"><h2>五、密码与安全输入框保护</h2><p>在密码、验证码、银行卡与支付密码等安全输入框中，iOS 会自动切换回系统原生安全键盘，第三方键盘不会被系统加载，也无法接触任何安全输入内容。</p></section>
+  <section class="card doc-section"><h2>六、你的权利与数据删除方式</h2><p>你可以随时查阅并彻底清除本机保留的本地数据：</p><ul><li>清除输入学习数据：在系统键盘内点击控制台 › 更多 › 本机词库 ›“清空已学习的词语与触点习惯”，即可立即清除全部个人学习词库与触点偏移；</li><li>清除全部本机数据：卸载 Mosto键盘后，设备中保存的所有配置与词库学习记录将被 iOS 系统彻底清除；开发者无任何云端留存。</li></ul></section>
+  <section class="card doc-section"><h2>七、未成年人保护与支持渠道</h2><p>本应用不收集任何人的个人信息，包括未满 14 周岁儿童及未成年人的个人信息。</p><p>当你通过 support@mostoworks.com、privacy@mostoworks.com 或文末“隐私合规与官方支持”入口主动向我们提交咨询、权利请求或投诉建议时，相关描述仅用于核实并答复你的诉求，我们将在收到后 15 个工作日内予以答复。</p><p>本政策如有更新，将在官方支持页面与本应用内同步公布并更新生效日期。</p></section>
+  <div class="actions"><a class="action-card" href="https://mostoworks.com/keyboard/#support" rel="noopener noreferrer"><div><div class="action-title">隐私合规与官方支持</div><div class="action-sub">privacy@mostoworks.com · support@mostoworks.com</div></div><span aria-hidden="true">↗</span></a><a class="action-card" href="https://mostoworks.com/support.html" rel="noopener noreferrer"><div><div class="action-title">磨石工坊总站支持中心</div><div class="action-sub">前往官方支持与合规联络页</div></div><span aria-hidden="true">↗</span></a></div>
+  <footer><div class="footer-brand"><a href="https://mostoworks.com/" aria-label="磨石工坊 · Mosto Works" style="text-decoration:none"><picture><source srcset="brand/mosto-works-lockup-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-lockup.svg" alt="磨石工坊 · Mosto Works" height="22"></picture></a><span>Mosto键盘 · 纯离线零追踪 · © 2026 磨石工坊 · Mosto Works</span></div><div class="footer-links"><a href="https://mostoworks.com/">磨石工坊总站</a><a href="https://mostoworks.com/mossotto.html">摸索台灯</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">第三方致谢与合规声明</a><a href="index.html#support">官方支持</a></div></footer>
+</main>
+</body>
+</html>

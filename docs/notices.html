@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三方致谢与合规声明 · Mosto键盘</title>
+<link rel="canonical" href="https://mostoworks.com/keyboard/notices.html">
+<link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark.svg" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --bg:#EFEFF2;
+  --surface:#FFFFFF;
+  --surface-muted:#E4E5E9;
+  --ink:#111317;
+  --sub:#525760;
+  --line:#D1D4DA;
+  --accent:#1C2026;
+  --on-accent:#FFFFFF;
+  --steel:#3A4656;
+  --bronze:#6C5A3C;
+  --shadow:0 8px 24px rgba(17,19,23,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0D0E11;
+    --surface:#16181D;
+    --surface-muted:#21242B;
+    --ink:#F2F3F5;
+    --sub:#9298A3;
+    --line:rgba(255,255,255,.11);
+    --accent:#E6E8EC;
+    --on-accent:#0E1014;
+    --steel:#98A6B8;
+    --bronze:#C4AE88;
+    --shadow:0 12px 32px rgba(0,0,0,.38);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#EFEFF2;
+  --surface:#FFFFFF;
+  --surface-muted:#E4E5E9;
+  --ink:#111317;
+  --sub:#525760;
+  --line:#D1D4DA;
+  --accent:#1C2026;
+  --on-accent:#FFFFFF;
+  --steel:#3A4656;
+  --bronze:#6C5A3C;
+  --shadow:0 8px 24px rgba(17,19,23,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#0D0E11;
+  --surface:#16181D;
+  --surface-muted:#21242B;
+  --ink:#F2F3F5;
+  --sub:#9298A3;
+  --line:rgba(255,255,255,.11);
+  --accent:#E6E8EC;
+  --on-accent:#0E1014;
+  --steel:#98A6B8;
+  --bronze:#C4AE88;
+  --shadow:0 12px 32px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Text",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:var(--ink)}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1040px;
+  margin:0 auto;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  color:var(--ink);
+  text-decoration:none;
+  letter-spacing:-.01em;
+}
+.brand picture,.brand img{
+  display:block;
+  width:24px;
+  height:24px;
+  border-radius:6px;
+}
+nav{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  font-size:14px;
+  font-weight:500;
+}
+nav a{color:var(--sub);text-decoration:none}
+nav a:hover,nav a[aria-current="page"]{color:var(--ink);text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+.narrow{max-width:780px}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:11px 20px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none;
+  transition:transform .15s ease,opacity .15s ease;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-secondary{background:var(--surface-muted);color:var(--ink);border:1px solid var(--line)}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 11px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  background:var(--surface-muted);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.theme-pill{
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+footer{
+  margin-top:48px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+  color:var(--sub);
+  font-size:13px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.footer-brand{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.footer-brand picture,.footer-brand img{
+  display:block;
+  height:22px;
+  width:auto;
+}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{color:var(--sub);text-decoration:none}
+.footer-links a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.001ms!important}}
+
+.doc-head{margin-bottom:20px}
+.doc-head h1{font-size:28px;line-height:1.25;margin:10px 0 6px;letter-spacing:-.02em}
+.doc-meta{font-size:13.5px;color:var(--sub)}
+.doc-section{margin-bottom:16px}
+.doc-section h2{font-size:17px;margin:0 0 10px;letter-spacing:-.01em}
+.doc-section p{margin:0 0 10px;color:var(--ink);font-size:15px}
+.doc-section p:last-child{margin-bottom:0}
+.doc-section ul{margin:0 0 10px;padding-left:20px}
+.doc-section li{margin:8px 0;font-size:14.5px;word-break:break-word}
+.license-pre{margin:10px 0 0;padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink);overflow-x:auto}
+.oss-grid{display:grid;gap:12px;margin:14px 0}
+.oss-card{padding:15px 16px;border-radius:13px;background:var(--bg);border:1px solid var(--line)}
+.oss-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.oss-name{font-weight:700;font-size:15px;color:var(--ink)}
+.oss-meta{margin-top:3px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--sub)}
+.oss-summary{margin:9px 0 11px!important;font-size:13.5px!important;line-height:1.65;color:var(--sub)!important}
+.oss-links{display:flex;gap:8px;flex-wrap:wrap}
+.oss-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:600;text-decoration:none}
+.oss-chip:hover{border-color:var(--ink);text-decoration:none}
+.license-drawer{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:11px 14px;margin:10px 0}
+.license-drawer summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;font-weight:600;color:var(--ink)}
+.license-drawer summary::-webkit-details-marker{display:none}
+.license-drawer-title{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.license-idx{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--surface-muted);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--ink)}
+.actions{display:grid;gap:10px;margin-top:20px}
+.action-card{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+  color:var(--ink);text-decoration:none;
+}
+.action-card:hover{text-decoration:none;border-color:var(--ink)}
+.action-title{font-weight:600;font-size:15px}
+.action-sub{font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><picture><source srcset="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-mark.svg" alt="磨石工坊 · Mosto Works" width="24" height="24"></picture><span>Mosto键盘</span></a><nav><a href="https://mostoworks.com/" style="font-weight:600;color:var(--ink)">← 磨石工坊</a><a href="index.html">首页</a><a href="index.html#features">核心能力</a><a href="index.html#support">官方支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html" aria-current="page">致谢与合规</a></nav></div></header>
+<main class="wrap narrow">
+  <div class="doc-head">
+    <span class="pill">磨石工坊 · Mosto键盘 官方文档</span>
+    <h1>第三方致谢与合规声明</h1>
+    <div class="doc-meta">生效日期：2026 年 12 月 1 日</div>
+  </div>
+  <section class="card doc-section"><h2>一、第三方开放数据与构建组件致谢</h2><p>Mosto键盘坚持完全本机计算、不依赖云端词库。本应用的核心解码器、触点纠错模型与交互视觉为开发者原创作品；离线词库、语言统计与表情元数据基于以下宽松许可的开放数据项目合规整理与署名致谢（不含任何传染性开源许可数据）：</p><div class="oss-grid"><div class="oss-card"><div class="oss-top"><div><div class="oss-name">通用规范汉字表与全量可渲染汉字库</div><div class="oss-meta">GF 0011-2013 · 8,105 字分级 + 27,940 全字库 · 作者 国务院 · 教育部 · 国家语言文字工作委员会</div></div><span class="pill">Public Standard</span></div><p class="oss-summary">以国家正式颁布的《通用规范汉字表》8,105 字三级字表为分级底座，扩展覆盖 27,940 个 iOS 原生可渲染汉字，并构建 34 万+ 精校现代词库、成语俗语与日常用语。</p><div class="oss-links"><a class="oss-chip" href="https://www.moe.gov.cn/" rel="noopener noreferrer">源码仓库 ↗</a><a class="oss-chip" href="https://www.gov.cn/zwgk/2013-08/19/content_2469793.htm" rel="noopener noreferrer">许可条款 ↗</a></div></div><div class="oss-card"><div class="oss-top"><div><div class="oss-name">汉字与词语标准拼音数据</div><div class="oss-meta">pinyin-data · phrase-pinyin-data · 作者 mozillazg</div></div><span class="pill">MIT</span></div><p class="oss-summary">提供标准单字与多音词组普通话读音校核数据，用于全拼、九宫格与双拼多音字消歧。</p><div class="oss-links"><a class="oss-chip" href="https://github.com/mozillazg/pinyin-data" rel="noopener noreferrer">源码仓库 ↗</a><a class="oss-chip" href="https://opensource.org/license/mit" rel="noopener noreferrer">许可条款 ↗</a></div></div><div class="oss-card"><div class="oss-top"><div><div class="oss-name">中华新华成语与歇后语开放词库</div><div class="oss-meta">chinese-xinhua · 30,895 全量成语与经典歇后语 · 作者 pwxcoo</div></div><span class="pill">MIT</span></div><p class="oss-summary">提供完整三万余条汉语成语词典读音及经典歇后语、俗语对句数据，用于全拼、双拼、九宫格整词输入与上下半句联想。</p><div class="oss-links"><a class="oss-chip" href="https://github.com/pwxcoo/chinese-xinhua" rel="noopener noreferrer">源码仓库 ↗</a><a class="oss-chip" href="https://opensource.org/license/mit" rel="noopener noreferrer">许可条款 ↗</a></div></div><div class="oss-card"><div class="oss-top"><div><div class="oss-name">SymSpell 英文词频表</div><div class="oss-meta">frequency_dictionary_en_82_765 · 作者 Wolf Garbe</div></div><span class="pill">MIT · CC-BY-3.0</span></div><p class="oss-summary">提供英文基础词频统计（上游结合 Google Books Ngram CC-BY-3.0 与 SCOWL 宽松词表），用于英文拼写纠错与中英混输排序。</p><div class="oss-links"><a class="oss-chip" href="https://github.com/wolfgarbe/SymSpell" rel="noopener noreferrer">源码仓库 ↗</a><a class="oss-chip" href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">许可条款 ↗</a></div></div><div class="oss-card"><div class="oss-top"><div><div class="oss-name">Emojibase 表情标准数据</div><div class="oss-meta">emojibase · 作者 Miles Johnson</div></div><span class="pill">MIT</span></div><p class="oss-summary">提供标准 Unicode 表情列表、分类分组与系统版本兼容元数据。</p><div class="oss-links"><a class="oss-chip" href="https://github.com/milesj/emojibase" rel="noopener noreferrer">源码仓库 ↗</a><a class="oss-chip" href="https://opensource.org/license/mit" rel="noopener noreferrer">许可条款 ↗</a></div></div><div class="oss-card"><div class="oss-top"><div><div class="oss-name">Unicode CLDR 中文检索词</div><div class="oss-meta">unicode-org/cldr · 作者 Unicode Consortium</div></div><span class="pill">Unicode-3.0</span></div><p class="oss-summary">提供标准中文表情名称与语义检索关键词，用于本机离线表情候选联想。</p><div class="oss-links"><a class="oss-chip" href="https://github.com/unicode-org/cldr" rel="noopener noreferrer">源码仓库 ↗</a><a class="oss-chip" href="https://www.unicode.org/license.txt" rel="noopener noreferrer">许可条款 ↗</a></div></div></div><p>上述公开数据、标准与开源项目的所有权及商标权归原机构或原作者所有，本应用仅作合规署名致谢，不代表原机构或原作者对本应用的背书或合作关系。</p></section>
+  <section class="card doc-section"><h2>二、第三方许可与版权声明原文</h2><p>依据各开源与开放数据许可条款，以下逐字完整保留全部内置开放数据的原始版权、许可与免责声明全文（与仓库 ThirdParty/*.txt 完全一致）：</p><details class="license-drawer"><summary><span class="license-drawer-title"><span class="license-idx">1</span>GF 0011-2013 · 8,105 字分级 + 27,940 全字库</span><span class="pill">Public Standard · 展开原文</span></summary><pre class="license-pre">Standard: 《通用规范汉字表》(Table of General Standard Chinese Characters, GF 0011-2013) &amp; Unicode Unihan CJK Ideographs
+Promulgated by: State Council of the People&#x27;s Republic of China (国发〔2013〕23号),
+Ministry of Education &amp; State Language Commission (教育部、国家语言文字工作委员会)
+Official Publication: https://www.gov.cn/zwgk/2013-08/19/content_2469793.htm
+Status: Public National Language &amp; Script Standard (公有领域国家规范标准)
+
+Structure and Usage in Mosto键盘:
+- Full 27,940-character iOS-renderable Chinese character inventory built on the graded 8,105-character
+  national standard base embedded in `Keyboard/Resources/lexicon.bin` (`XHLX v4` with 4-byte-aligned `&quot;TGHZ&quot;` metadata table):
+  * Level 1 (一级字表 · 常用字): 3,500 characters (#0001–#3500)
+  * Level 2 (二级字表 · 次常用字): 3,000 characters (#3501–#6500)
+  * Level 3 (三级字表 · 专门用字): 1,605 characters (#6501–#8105)
+  * Extended Unihan CJK Unified Ideographs (tier 0): 19,835 iOS PingFang-renderable characters across
+    BMP, Extension A, and Extensions B–I (covering personal/household names, regional dialect characters,
+    chemical elements, and archaic characters across all 414 canonical Mandarin syllables, with unrenderable
+    tofu glyphs excluded at build time).
+- Multi-character lexicon (`2..4` characters in main table, 343,500 total entries, plus zero-copy `&quot;PHRS&quot;`
+  block with 4,325 4–15 character idioms/proverbs/spoken phrases and 18,179 couplet/xiehouyu continuations)
+  composed of normative dictionary headwords, all 30,895 authoritative idioms, 2016–2026 settled era vocabulary,
+  national geography, healthcare, consumer &amp; civic terms, and polyphone dual-readings.
+- Longer phrases and sentences are segmented dynamically on-device via `1..4`-character Viterbi
+  decoding with the compact 8-bit quantized `Mosto::GramV2` language model (`Keyboard/Resources/grammar.gram`).</pre></details><details class="license-drawer"><summary><span class="license-drawer-title"><span class="license-idx">2</span>pinyin-data · phrase-pinyin-data</span><span class="pill">MIT · 展开原文</span></summary><pre class="license-pre">Project: pinyin-data &amp; phrase-pinyin-data
+Author: mozillazg
+Source: https://github.com/mozillazg/pinyin-data
+Source: https://github.com/mozillazg/phrase-pinyin-data
+License: MIT License
+
+The MIT License (MIT)
+
+Copyright (c) 2016-2017 mozillazg
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details><details class="license-drawer"><summary><span class="license-drawer-title"><span class="license-idx">3</span>chinese-xinhua · 30,895 全量成语与经典歇后语</span><span class="pill">MIT · 展开原文</span></summary><pre class="license-pre">MIT License
+
+Copyright (c) 2018 PWXCOO
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details><details class="license-drawer"><summary><span class="license-drawer-title"><span class="license-idx">4</span>frequency_dictionary_en_82_765</span><span class="pill">MIT · CC-BY-3.0 · 展开原文</span></summary><pre class="license-pre">Project: SymSpell (frequency_dictionary_en_82_765.txt)
+Author: Wolf Garbe (SeekStorm)
+Source: https://github.com/wolfgarbe/SymSpell
+License: MIT License
+
+MIT License
+
+Copyright (c) 2018 Wolf Garbe
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+Upstream Data Provenance for frequency_dictionary_en_82_765.txt
+================================================================================
+
+SymSpell&#x27;s English frequency dictionary combines:
+1. Google Books Ngram data (1-grams, word counts) — licensed under
+   Creative Commons Attribution 3.0 Unported (CC-BY-3.0)
+   https://creativecommons.org/licenses/by/3.0/
+2. SCOWL (Spell Checker Oriented Word Lists, Kevin Atkinson) —
+   intersections used to filter clean English words under SCOWL&#x27;s
+   permissive copyright notice reproduced below:
+
+The collective work is Copyright 2000-2018 by Kevin Atkinson as well
+as any of the copyrights mentioned below:
+
+  Copyright 2000-2018 by Kevin Atkinson
+
+  Permission to use, copy, modify, distribute and sell these word
+  lists, the associated scripts, the output created from the scripts,
+  and its documentation for any purpose is hereby granted without fee,
+  provided that the above copyright notice appears in all copies and
+  that both that copyright notice and this permission notice appear in
+  supporting documentation. Kevin Atkinson makes no representations
+  about the suitability of this array for any purpose. It is provided
+  &quot;as is&quot; without express or implied warranty.
+
+Alan Beale &lt;biljir@pobox.com&gt; also deserves special credit as he has,
+in addition to providing the 12Dicts package and being a major
+contributor to the ENABLE word list, given me an incredible amount of
+feedback and created a number of special lists (those found in the
+Supplement) in order to help improve the overall quality of SCOWL.
+
+The 10 level includes the 1000 most common English words (according to
+the Moby (TM) Words II [MWords] package), a subset of the 1000 most
+common words on the Internet (again, according to Moby Words II), and
+frequently class 16 from Brian Kelk&#x27;s &quot;UK English Wordlist
+with Frequency Classification&quot;.
+
+The MWords package was explicitly placed in the public domain:
+
+    The Moby lexicon project is complete and has
+    been place into the public domain. Use, sell,
+    rework, excerpt and use in any way on any platform.
+
+    Placing this material on internal or public servers is
+    also encouraged. The compiler is not aware of any
+    export restrictions so freely distribute world-wide.
+
+    You can verify the public domain status by contacting
+
+    Grady Ward
+    3449 Martha Ct.
+    Arcata, CA  95521-4884
+
+    grady@netcom.com
+    grady@northcoast.com
+
+The &quot;UK English Wordlist With Frequency Classification&quot; is also in the
+Public Domain:
+
+  Date: Sat, 08 Jul 2000 20:27:21 +0100
+  From: Brian Kelk &lt;Brian.Kelk@cl.cam.ac.uk&gt;
+
+  &gt; I was wondering what the copyright status of your &quot;UK English
+  &gt; Wordlist With Frequency Classification&quot; word list as it seems to
+  &gt; be lacking any copyright notice.
+
+  There were many many sources in total, but any text marked
+  &quot;copyright&quot; was avoided. Locally-written documentation was one
+  source. An earlier version of the list resided in a filespace called
+  PUBLIC on the University mainframe, because it was considered public
+  domain.
+
+  Date: Tue, 11 Jul 2000 19:31:34 +0100
+
+  &gt; So are you saying your word list is also in the public domain?
+
+  That is the intention.
+
+The 20 level includes frequency classes 7-15 from Brian&#x27;s word list.
+
+The 35 level includes frequency classes 2-6 and words appearing in at
+least 11 of 12 dictionaries as indicated in the 12Dicts package.  All
+words from the 12Dicts package have had likely inflections added via
+my inflection database.
+
+The 12Dicts package and Supplement is in the Public Domain.
+
+The WordNet database, which was used in the creation of the
+Inflections database, is under the following copyright:
+
+  This software and database is being provided to you, the LICENSEE,
+  by Princeton University under the following license.  By obtaining,
+  using and/or copying this software and database, you agree that you
+  have read, understood, and will comply with these terms and
+  conditions.:
+
+  Permission to use, copy, modify and distribute this software and
+  database and its documentation for any purpose and without fee or
+  royalty is hereby granted, provided that you agree to comply with
+  the following copyright notice and statements, including the
+  disclaimer, and that the same appear on ALL copies of the software,
+  database and documentation, including modifications that you make
+  for internal use or for distribution.
+
+  WordNet 1.6 Copyright 1997 by Princeton University.  All rights
+  reserved.
+
+  THIS SOFTWARE AND DATABASE IS PROVIDED &quot;AS IS&quot; AND PRINCETON
+  UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+  IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON
+  UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANT-
+  ABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE
+  LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT INFRINGE ANY
+  THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+  The name of Princeton University or Princeton may not be used in
+  advertising or publicity pertaining to distribution of the software
+  and/or database.  Title to copyright in this software, database and
+  any associated documentation shall at all times remain with
+  Princeton University and LICENSEE agrees to preserve same.
+
+The 40 level includes words from Alan&#x27;s 3esl list found in version 4.0
+of his 12dicts package.  Like his other stuff the 3esl list is also in the
+public domain.
+
+The 50 level includes Brian&#x27;s frequency class 1, words appearing
+in at least 5 of 12 of the dictionaries as indicated in the 12Dicts
+package, and uppercase words in at least 4 of the previous 12
+dictionaries.  A decent number of proper names is also included: The
+top 1000 male, female, and Last names from the 1990 Census report; a
+list of names sent to me by Alan Beale; and a few names that I added
+myself.  Finally a small list of abbreviations not commonly found in
+other word lists is included.
+
+The name files form the Census report is a government document which I
+don&#x27;t think can be copyrighted.
+
+The file special-jargon.50 uses common.lst and word.lst from the
+&quot;Unofficial Jargon File Word Lists&quot; which is derived from &quot;The Jargon
+File&quot;.  All of which is in the Public Domain.  This file also contain
+a few extra UNIX terms which are found in the file &quot;unix-terms&quot; in the
+special/ directory.
+
+The 55 level includes words from Alan&#x27;s 2of4brif list found in version
+4.0 of his 12dicts package.  Like his other stuff the 2of4brif is also
+in the public domain.
+
+The 60 level includes all words appearing in at least 2 of the 12
+dictionaries as indicated by the 12Dicts package.
+
+The 70 level includes Brian&#x27;s frequency class 0 and the 74,550 common
+dictionary words from the MWords package.  The common dictionary words,
+like those from the 12Dicts package, have had all likely inflections
+added.  The 70 level also included the 5desk list from version 4.0 of
+the 12Dics package which is in the public domain.
+
+The 80 level includes the ENABLE word list, all the lists in the
+ENABLE supplement package (except for ABLE), the &quot;UK Advanced Cryptics
+Dictionary&quot; (UKACD), the list of signature words from the YAWL package,
+and the 10,196 places list from the MWords package.
+
+The ENABLE package, mainted by M\Cooper &lt;thegrendel@theriver.com&gt;,
+is in the Public Domain:
+
+  The ENABLE master word list, WORD.LST, is herewith formally released
+  into the Public Domain. Anyone is free to use it or distribute it in
+  any manner they see fit. No fee or registration is required for its
+  use nor are &quot;contributions&quot; solicited (if you feel you absolutely
+  must contribute something for your own peace of mind, the authors of
+  the ENABLE list ask that you make a donation on their behalf to your
+  favorite charity). This word list is our gift to the Scrabble
+  community, as an alternate to &quot;official&quot; word lists. Game designers
+  may feel free to incorporate the WORD.LST into their games. Please
+  mention the source and credit us as originators of the list. Note
+  that if you, as a game designer, use the WORD.LST in your product,
+  you may still copyright and protect your product, but you may *not*
+  legally copyright or in any way restrict redistribution of the
+  WORD.LST portion of your product. This *may* under law restrict your
+  rights to restrict your users&#x27; rights, but that is only fair.
+
+UKACD, by J Ross Beresford &lt;ross@bryson.demon.co.uk&gt;, is under the
+following copyright:
+
+  Copyright (c) J Ross Beresford 1993-1999. All Rights Reserved.
+
+  The following restriction is placed on the use of this publication:
+  if The UK Advanced Cryptics Dictionary is used in a software package
+  or redistributed in any form, the copyright notice must be
+  prominently displayed and the text of this document must be included
+  verbatim.
+
+  There are no other restrictions: I would like to see the list
+  distributed as widely as possible.
+
+The 95 level includes the 354,984 single words, 256,772 compound
+words, 4,946 female names and the 3,897 male names, and 21,986 names
+from the MWords package, ABLE.LST from the ENABLE Supplement, and some
+additional words found in my part-of-speech database that were not
+found anywhere else.
+
+Accent information was taken from UKACD.
+
+The VarCon package was used to create the American, British, Canadian,
+and Australian word list.  It is under the following copyright:
+
+  Copyright 2000-2016 by Kevin Atkinson
+
+  Permission to use, copy, modify, distribute and sell this array, the
+  associated software, and its documentation for any purpose is hereby
+  granted without fee, provided that the above copyright notice appears
+  in all copies and that both that copyright notice and this permission
+  notice appear in supporting documentation. Kevin Atkinson makes no
+  representations about the suitability of this array for any
+  purpose. It is provided &quot;as is&quot; without express or implied warranty.
+
+  Copyright 2016 by Benjamin Titze
+
+  Permission to use, copy, modify, distribute and sell this array, the
+  associated software, and its documentation for any purpose is hereby
+  granted without fee, provided that the above copyright notice appears
+  in all copies and that both that copyright notice and this permission
+  notice appear in supporting documentation. Benjamin Titze makes no
+  representations about the suitability of this array for any
+  purpose. It is provided &quot;as is&quot; without express or implied warranty.
+
+  Since the original words lists come from the Ispell distribution:
+
+  Copyright 1993, Geoff Kuenning, Granada Hills, CA
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the distribution.
+  3. All modifications to the source code must be clearly marked as
+     such.  Binary redistributions based on modified source code
+     must be clearly marked as modified versions in the documentation
+     and/or other materials provided with the distribution.
+  (clause 4 removed with permission from Geoff Kuenning)
+  5. The name of Geoff Kuenning may not be used to endorse or promote
+     products derived from this software without specific prior
+     written permission.
+
+  THIS SOFTWARE IS PROVIDED BY GEOFF KUENNING AND CONTRIBUTORS ``AS IS&#x27;&#x27; AND
+  ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED.  IN NO EVENT SHALL GEOFF KUENNING OR CONTRIBUTORS BE LIABLE
+  FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+  OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+  HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+  LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+  OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+  SUCH DAMAGE.</pre></details><details class="license-drawer"><summary><span class="license-drawer-title"><span class="license-idx">5</span>emojibase</span><span class="pill">MIT · 展开原文</span></summary><pre class="license-pre">Project: Emojibase
+Source: https://github.com/milesj/emojibase
+License: MIT License
+
+The MIT License (MIT)
+
+Copyright (c) 2017 Miles Johnson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details><details class="license-drawer"><summary><span class="license-drawer-title"><span class="license-idx">6</span>unicode-org/cldr</span><span class="pill">Unicode-3.0 · 展开原文</span></summary><pre class="license-pre">COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 2001–2026 Unicode, Inc.
+
+Unicode Technical Standard #35, Unicode Locale Data Markup Language
+(LDML) made available in this repository is protected by copyright, and
+permission must be obtained from Unicode, Inc. prior to any
+reproduction, modification, or other use not permitted by the Unicode
+Terms of Use &lt;https://www.unicode.org/copyright.html&gt;. Specifically, you
+may make copies of this publication and may annotate and translate it
+solely for personal or internal business purposes and not for public
+distribution, provided that any such permitted copies and modifications
+fully reproduce all copyright and other legal notices contained in the
+original. You may not make copies of or modifications to this
+publication for public distribution, or incorporate it in whole or in
+part into any product or publication without the express written
+permission of Unicode. Notwithstanding the foregoing, you may within
+this repository provide comments and propose changes to this standard
+and may make copies/forks solely for such purposes provided that you
+reproduce this copyright notice and these terms of use in any such
+copy/fork.
+
+All other content in this repo is released under UNICODE LICENSE V3
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the &quot;Data Files&quot;) or
+software and any associated documentation (the &quot;Software&quot;) to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+SPDX-License-Identifier: Unicode-3.0</pre></details></section>
+  <section class="card doc-section"><h2>三、离线合规、无生成式 AI 与平台规范</h2><ul><li>纯本地单机工具：Mosto键盘扩展全程离线运行，伴侣应用亦不设后台服务器、账号系统或信息流发布服务；如未来版本新增任何联网服务，将在上线前依法完成对应地区的合规备案与公示。</li><li>中国个人信息保护合规：遵循《中华人民共和国个人信息保护法》（PIPL）及《常见类型移动互联网应用程序必要个人信息范围规定》，零采集、零上传、零画像。</li><li>App Store 隐私声明一致：隐私营养标签申报为“不收集数据（Data Not Collected）”，应用包内不含任何跨应用追踪接口或 IDFA 请求。</li><li>无生成式 AI 声明：本应用不接入任何大语言模型或生成式人工智能服务，亦不包含个性化广告或信息流推荐算法；所有候选均基于本机确定性词库与静态语言统计生成。</li></ul></section>
+  <section class="card doc-section"><h2>四、同门产品与官方支持</h2><p>同门系列作品：《摸索台灯》（Mossling，官网：<a href="https://mostoworks.com/mossotto.html" rel="noopener noreferrer">https://mostoworks.com/mossotto.html</a>）与《Mosto键盘》（官网：<a href="https://mostoworks.com/keyboard/" rel="noopener noreferrer">https://mostoworks.com/keyboard/</a>）均属独立厂牌「磨石工坊 · Mosto Works」，Moss、Otto 与 Mosto 均由同一独立开发者创作。</p><p>如需获取使用帮助、查阅最新说明或提交意见反馈，请发送邮件至 support@mostoworks.com（隐私事务：privacy@mostoworks.com，商务联络：hello@mostoworks.com）或通过下方官方支持中心联系我们。</p></section>
+  <div class="actions"><a class="action-card" href="https://mostoworks.com/keyboard/#support" rel="noopener noreferrer"><div><div class="action-title">访问 Mosto键盘 官网与支持</div><div class="action-sub">support@mostoworks.com · 商务 hello@mostoworks.com</div></div><span aria-hidden="true">↗</span></a><a class="action-card" href="https://apps.apple.com/app/id6825856138" rel="noopener noreferrer"><div><div class="action-title">在 App Store 查看《摸索台灯》</div><div class="action-sub">磨石工坊 · Mosto Works 同门亲子陪伴应用</div></div><span aria-hidden="true">↗</span></a><a class="action-card" href="https://www.gov.cn/zwgk/2013-08/19/content_2469793.htm" rel="noopener noreferrer"><div><div class="action-title">查看通用规范汉字表官方公报</div><div class="action-sub">国务院国发〔2013〕23号公开文件</div></div><span aria-hidden="true">↗</span></a><a class="action-card" href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer"><div><div class="action-title">查看 CC-BY-3.0 许可协议</div><div class="action-sub">Google Books Ngram 上游许可</div></div><span aria-hidden="true">↗</span></a><a class="action-card" href="https://opensource.org/license/mit" rel="noopener noreferrer"><div><div class="action-title">查看 MIT 许可协议</div><div class="action-sub">Open Source Initiative 官方条款</div></div><span aria-hidden="true">↗</span></a><a class="action-card" href="https://www.unicode.org/license.txt" rel="noopener noreferrer"><div><div class="action-title">查看 Unicode-3.0 许可协议</div><div class="action-sub">Unicode Consortium 官方条款</div></div><span aria-hidden="true">↗</span></a></div>
+  <footer><div class="footer-brand"><a href="https://mostoworks.com/" aria-label="磨石工坊 · Mosto Works" style="text-decoration:none"><picture><source srcset="brand/mosto-works-lockup-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-lockup.svg" alt="磨石工坊 · Mosto Works" height="22"></picture></a><span>Mosto键盘 · 纯离线零追踪 · © 2026 磨石工坊 · Mosto Works</span></div><div class="footer-links"><a href="https://mostoworks.com/">磨石工坊总站</a><a href="https://mostoworks.com/mossotto.html">摸索台灯</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">第三方致谢与合规声明</a><a href="index.html#support">官方支持</a></div></footer>
+</main>
+</body>
+</html>
