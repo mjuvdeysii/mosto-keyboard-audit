@@ -271,6 +271,43 @@ footer{
   margin-top:28px;
   display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
 }
+.audit-card{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:22px;
+  align-items:start;
+}
+@media (max-width:820px){.audit-card{grid-template-columns:1fr}}
+.audit-cmd{
+  margin:12px 0;
+  padding:12px 14px;
+  border-radius:12px;
+  background:var(--surface-muted);
+  border:1px solid var(--line);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:13px;
+  line-height:1.6;
+  overflow-x:auto;
+  color:var(--ink);
+}
+.audit-checks{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.audit-checks li{
+  padding:11px 13px;
+  border-radius:12px;
+  background:var(--surface-muted);
+  border:1px solid var(--line);
+  font-size:13.5px;
+  color:var(--sub);
+}
+.audit-checks strong{color:var(--ink);display:block;margin-bottom:2px}
 .support-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
 @media (max-width:780px){.support-grid{grid-template-columns:1fr}}
 .steps{margin:0;padding-left:20px}
@@ -288,7 +325,7 @@ details p{margin:8px 0 0;color:var(--sub);font-size:14.5px}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><picture><source srcset="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-mark.svg" alt="磨石工坊 · Mosto Works" width="24" height="24"></picture><span>Mosto键盘</span></a><nav><a href="https://mostoworks.com/" style="font-weight:600;color:var(--ink)">← 磨石工坊</a><a href="index.html" aria-current="page">首页</a><a href="index.html#features">核心能力</a><a href="index.html#support">官方支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">致谢与合规</a><button class="theme-pill" id="kb-theme-btn" type="button">深色</button></nav></div></header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><picture><source srcset="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-mark.svg" alt="磨石工坊 · Mosto Works" width="24" height="24"></picture><span>Mosto键盘</span></a><nav><a href="https://mostoworks.com/" style="font-weight:600;color:var(--ink)">← 磨石工坊</a><a href="index.html" aria-current="page">首页</a><a href="index.html#features">核心能力</a><a href="index.html#audit">公开审计</a><a href="index.html#support">官方支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">致谢与合规</a><button class="theme-pill" id="kb-theme-btn" type="button">深色</button></nav></div></header>
 <main class="wrap">
   <section class="hero" id="demo">
     <div>
@@ -300,6 +337,7 @@ details p{margin:8px 0 0;color:var(--sub);font-size:14.5px}
       <p>Mosto键盘由磨石工坊 · Mosto Works 打造，是一款 100% 本机离线的 iOS 输入法。开箱即用标准 26 键全拼与单手九宫格，内置 27,940 字全量可渲染汉字字库（含国标 8,105 字三级分级底座）、34.3 万+ 精校词典（完整收录 30,895 条成语、精选俗语歇后语与日常口语）及 16.0 MB 双段语言模型，支持触点纠错、候选下拉按音节筛选与长按以词定字，零联网、零读取剪贴板。</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#support">三步启用指引与支持</a>
+        <a class="btn btn-secondary" href="#audit">公开安全审计</a>
         <a class="btn btn-secondary" href="#features">查看核心能力</a>
         <a class="btn btn-secondary" href="privacy.html">隐私承诺</a>
       </div>
@@ -383,6 +421,42 @@ details p{margin:8px 0 0;color:var(--sub);font-size:14.5px}
     </article>
   </section>
 
+  <div id="audit" class="section-head">
+    <span class="pill">零联网可自验 · 公开安全审计</span>
+    <h2>不靠口头承诺，Mach-O 二进制开源脚本可自验</h2>
+    <p>我们将随包提交的隐私清单、第三方开源数据许可与独立二进制核验脚本托管于公开审计仓库，任何用户与安全研究员都可在 macOS 终端直接验证 App Store / TestFlight 安装包。</p>
+  </div>
+  <section class="card audit-card" aria-label="公开安全审计与零联网 Mach-O 自验说明">
+    <div>
+      <span class="pill" style="margin-bottom:10px">MIT 许可独立核验脚本 · verify_mosto_ipa.sh</span>
+      <h3 style="margin:2px 0 8px;font-size:20px">三步终端自验零联网边界</h3>
+      <ol class="steps">
+        <li>打开公开安全审计仓库 <a href="https://github.com/mjuvdeysii/mosto-keyboard-audit" target="_blank" rel="noopener noreferrer">github.com/mjuvdeysii/mosto-keyboard-audit</a>，获取 <code>verify_mosto_ipa.sh</code> 与最新 <code>AUDIT_REPORT.txt</code>；</li>
+        <li>在装有 Xcode Command Line Tools 的 Mac 上，对下载的 <code>.ipa</code> 或 <code>.app</code> 运行一键自验命令；</li>
+        <li>逐项检查 <code>otool -L</code>、<code>nm -u</code> 与 <code>codesign --entitlements</code> 输出全绿，确认物理级零联网与零共享容器。</li>
+      </ol>
+      <div class="audit-cmd" aria-label="Mach-O 自验终端命令">bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa</div>
+      <div class="hero-cta" style="margin-top:14px">
+        <a class="btn btn-primary" href="https://github.com/mjuvdeysii/mosto-keyboard-audit" target="_blank" rel="noopener noreferrer">访问 GitHub 公开审计仓库</a>
+        <a class="btn btn-secondary" href="privacy.html">查看完整隐私政策</a>
+      </div>
+    </div>
+    <ul class="audit-checks">
+      <li>
+        <strong>1. 动态库零联网框架（otool -L）</strong>
+        键盘扩展 <code>MossOttoKeyboardExt.appex</code> 不链接 <code>CFNetwork</code>、<code>Network.framework</code>、<code>WebKit</code>、<code>SafariServices</code>、<code>AdSupport</code> 或 <code>AppTrackingTransparency</code>。
+      </li>
+      <li>
+        <strong>2. 符号表零 Socket / 剪贴板（nm -u）</strong>
+        未定义外部符号表零 <code>NSURLSession</code>、<code>nw_connection</code>、<code>CFSocket</code>、<code>_socket</code>、<code>_connect</code> 与 <code>UIPasteboard</code>。
+      </li>
+      <li>
+        <strong>3. 零 App Group 沙盒隔离（codesign）</strong>
+        未申请 <code>com.apple.security.network.client</code> 或 <code>com.apple.security.application-groups</code>，输入词频仅留存在键盘扩展独立私有沙盒内。
+      </li>
+    </ul>
+  </section>
+
   <section class="card sister-banner">
     <div style="max-width:58ch">
       <span class="pill" style="margin-bottom:8px">磨石工坊同门作品 · 《摸索台灯》</span>
@@ -435,7 +509,7 @@ details p{margin:8px 0 0;color:var(--sub);font-size:14.5px}
     </div>
   </section>
 
-  <footer><div class="footer-brand"><a href="https://mostoworks.com/" aria-label="磨石工坊 · Mosto Works" style="text-decoration:none"><picture><source srcset="brand/mosto-works-lockup-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-lockup.svg" alt="磨石工坊 · Mosto Works" height="22"></picture></a><span>Mosto键盘 · 纯离线零追踪 · © 2026 磨石工坊 · Mosto Works</span></div><div class="footer-links"><a href="https://mostoworks.com/">磨石工坊总站</a><a href="https://mostoworks.com/mossotto.html">摸索台灯</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">第三方致谢与合规声明</a><a href="index.html#support">官方支持</a></div></footer>
+  <footer><div class="footer-brand"><a href="https://mostoworks.com/" aria-label="磨石工坊 · Mosto Works" style="text-decoration:none"><picture><source srcset="brand/mosto-works-lockup-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-lockup.svg" alt="磨石工坊 · Mosto Works" height="22"></picture></a><span>Mosto键盘 · 纯离线零追踪 · © 2026 磨石工坊 · Mosto Works</span></div><div class="footer-links"><a href="https://mostoworks.com/">磨石工坊总站</a><a href="https://mostoworks.com/mossotto.html">摸索台灯</a><a href="https://github.com/mjuvdeysii/mosto-keyboard-audit" target="_blank" rel="noopener noreferrer">公开安全审计</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">第三方致谢与合规声明</a><a href="index.html#support">官方支持</a></div></footer>
 </main>
 <script>
 (function(){
