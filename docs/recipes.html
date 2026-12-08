@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>磨石工坊 · 轴体调音配方、材质主题与行业词单生态 · Mosto键盘</title>
+<meta name="description" content="磨石工坊 Mosto键盘纯静态零后端生态页：5 组大师客制轴体触感调音配方、4 套 Pro 材质键帽色板、4 大行业离线词单说明与零联网 MSTO1: 同步协议原理。">
+<link rel="canonical" href="https://mostoworks.com/keyboard/recipes.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="磨石工坊 · Mosto Works">
+<meta property="og:title" content="磨石工坊 · 轴体调音配方、材质主题与行业词单生态">
+<meta property="og:description" content="5 组大师轴体参数表、4 套 Pro 材质键帽色板、4 大行业离线词单与零 App Group MSTO1: 同步原理。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark.svg" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --bg:#EFEFF2;
+  --surface:#FFFFFF;
+  --surface-muted:#E4E5E9;
+  --ink:#111317;
+  --sub:#525760;
+  --line:#D1D4DA;
+  --accent:#1C2026;
+  --on-accent:#FFFFFF;
+  --steel:#3A4656;
+  --bronze:#6C5A3C;
+  --shadow:0 8px 24px rgba(17,19,23,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0D0E11;
+    --surface:#16181D;
+    --surface-muted:#21242B;
+    --ink:#F2F3F5;
+    --sub:#9298A3;
+    --line:rgba(255,255,255,.11);
+    --accent:#E6E8EC;
+    --on-accent:#0E1014;
+    --steel:#98A6B8;
+    --bronze:#C4AE88;
+    --shadow:0 12px 32px rgba(0,0,0,.38);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#EFEFF2;
+  --surface:#FFFFFF;
+  --surface-muted:#E4E5E9;
+  --ink:#111317;
+  --sub:#525760;
+  --line:#D1D4DA;
+  --accent:#1C2026;
+  --on-accent:#FFFFFF;
+  --steel:#3A4656;
+  --bronze:#6C5A3C;
+  --shadow:0 8px 24px rgba(17,19,23,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#0D0E11;
+  --surface:#16181D;
+  --surface-muted:#21242B;
+  --ink:#F2F3F5;
+  --sub:#9298A3;
+  --line:rgba(255,255,255,.11);
+  --accent:#E6E8EC;
+  --on-accent:#0E1014;
+  --steel:#98A6B8;
+  --bronze:#C4AE88;
+  --shadow:0 12px 32px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Text",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:var(--ink)}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:.88em;
+  background:var(--surface-muted);
+  padding:2px 6px;
+  border-radius:6px;
+  border:1px solid var(--line);
+}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1040px;
+  margin:0 auto;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  color:var(--ink);
+  text-decoration:none;
+  letter-spacing:-.01em;
+}
+.brand picture,.brand img{
+  display:block;
+  width:24px;
+  height:24px;
+  border-radius:6px;
+}
+nav{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  font-size:14px;
+  font-weight:500;
+}
+nav a{color:var(--sub);text-decoration:none}
+nav a:hover,nav a[aria-current="page"]{color:var(--ink);text-decoration:none}
+.theme-pill{
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 11px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  background:var(--surface-muted);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 18px;
+  border-radius:12px;
+  font-size:14.5px;
+  font-weight:600;
+  text-decoration:none;
+  transition:transform .15s ease,opacity .15s ease;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-secondary{background:var(--surface-muted);color:var(--ink);border:1px solid var(--line)}
+.hero-block{
+  padding:14px 0 8px;
+}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.hero-block h1{
+  font-size:clamp(26px,3.8vw,38px);
+  line-height:1.2;
+  margin:0 0 12px;
+  letter-spacing:-.025em;
+}
+.hero-block p{
+  color:var(--sub);
+  margin:0 0 20px;
+  max-width:66ch;
+}
+.anchor-pills{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.section-head{margin:40px 0 16px}
+.section-head h2{font-size:23px;margin:8px 0 6px;letter-spacing:-.02em}
+.section-head p{margin:0;color:var(--sub);font-size:15px}
+
+/* Switch table */
+.table-wrap{overflow-x:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+th,td{
+  text-align:left;
+  padding:12px 14px;
+  border-bottom:1px solid var(--line);
+  vertical-align:middle;
+}
+th{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--sub);
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  background:var(--surface-muted);
+}
+tr:last-child td{border-bottom:none}
+.meter{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:110px;
+}
+.meter-bar{
+  flex:1;
+  height:7px;
+  border-radius:999px;
+  background:var(--surface-muted);
+  border:1px solid var(--line);
+  overflow:hidden;
+}
+.meter-fill{
+  display:block;
+  height:100%;
+  background:var(--accent);
+  border-radius:999px;
+}
+.meter-num{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12.5px;
+  font-weight:600;
+  min-width:34px;
+  text-align:right;
+}
+
+/* Material themes grid */
+.theme-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+@media (max-width:740px){.theme-grid{grid-template-columns:1fr}}
+.theme-card{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.theme-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.theme-head h3{margin:0;font-size:17px}
+.theme-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.5px;
+  color:var(--sub);
+  letter-spacing:.06em;
+}
+.keycap-stage{
+  border-radius:14px;
+  padding:14px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1.25fr;
+  gap:8px;
+  border:1px solid rgba(128,128,128,.22);
+}
+.mini-cap{
+  border-radius:8px;
+  padding:11px 6px;
+  text-align:center;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.02em;
+  box-shadow:0 2px 0 rgba(0,0,0,.22);
+}
+.swatch-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.swatch-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 8px;
+  border-radius:8px;
+  background:var(--surface-muted);
+  border:1px solid var(--line);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.5px;
+}
+.swatch-dot{
+  width:12px;
+  height:12px;
+  border-radius:4px;
+  border:1px solid rgba(128,128,128,.35);
+}
+
+/* Domain packs */
+.pack-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+@media (max-width:740px){.pack-grid{grid-template-columns:1fr}}
+.pack-card h3{margin:6px 0 6px;font-size:17px}
+.pack-card p{margin:0 0 12px;color:var(--sub);font-size:14px}
+.word-tags{display:flex;gap:6px;flex-wrap:wrap}
+.word-tag{
+  padding:3px 9px;
+  border-radius:8px;
+  font-size:12.5px;
+  background:var(--surface-muted);
+  border:1px solid var(--line);
+  color:var(--ink);
+}
+
+/* MSTO1 protocol */
+.token-banner{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:14px;
+  font-weight:700;
+  padding:13px 16px;
+  border-radius:12px;
+  background:var(--surface-muted);
+  border:1px solid var(--line);
+  overflow-x:auto;
+  margin-bottom:16px;
+  letter-spacing:.04em;
+}
+.proto-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:18px;
+}
+@media (max-width:820px){.proto-grid{grid-template-columns:1fr}}
+.steps{margin:0;padding-left:20px}
+.steps li{margin:8px 0;font-size:14.5px;color:var(--sub)}
+.steps strong{color:var(--ink)}
+
+footer{
+  margin-top:48px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+  color:var(--sub);
+  font-size:13px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.footer-brand{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.footer-brand picture,.footer-brand img{
+  display:block;
+  height:22px;
+  width:auto;
+}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{color:var(--sub);text-decoration:none}
+.footer-links a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><picture><source srcset="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-mark.svg" alt="磨石工坊 · Mosto Works" width="24" height="24"></picture><span>Mosto键盘</span></a><nav><a href="https://mostoworks.com/" style="font-weight:600;color:var(--ink)">← 磨石工坊</a><a href="index.html">首页</a><a href="recipes.html" aria-current="page">工坊生态</a><a href="index.html#audit">公开审计</a><a href="index.html#support">官方支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">致谢与合规</a><button class="theme-pill" id="kb-theme-btn" type="button">深色</button></nav></div></header>
+
+<main class="wrap">
+  <section class="hero-block">
+    <div class="hero-badges">
+      <span class="pill">纯静态 · 零后端</span>
+      <span class="pill">磨石工坊 · Mosto Studio</span>
+      <span class="pill">零 App Group · MSTO1 离线同步</span>
+    </div>
+    <h1>磨石工坊 · 轴体调音配方、材质主题与行业词单生态</h1>
+    <p>所有客制触感参数、精工键帽色板与 4 大行业离线词单均直接内置于 Mosto键盘应用包内，不依赖任何云端下发或账号登录；伴侣应用与系统键盘扩展通过 32 字节 <code>MSTO1:</code> 本地信道完成即时无感同步。</p>
+    <div class="anchor-pills">
+      <a class="btn btn-primary" href="#switches">5 组大师轴体参数</a>
+      <a class="btn btn-secondary" href="#themes">4 套 Pro 材质色板</a>
+      <a class="btn btn-secondary" href="#lexicons">4 大行业离线词单</a>
+      <a class="btn btn-secondary" href="#sync-protocol">MSTO1: 同步原理</a>
+    </div>
+  </section>
+
+  <!-- 1. 5 Master Tactile Switch Recipes -->
+  <div id="switches" class="section-head">
+    <span class="pill">CoreHaptics 触感调音配方</span>
+    <h2>5 组大师轴体参数表</h2>
+    <p>在伴侣应用「触感与盲打热区工坊」内可一键试打并微调无级力度（Intensity）与锐度（Sharpness），同步至系统键盘后即刻生效。</p>
+  </div>
+  <section class="card">
+    <div class="table-wrap">
+      <table aria-label="5 组大师客制轴体 CoreHaptics 调音参数表">
+        <thead>
+          <tr>
+            <th>轴体配方</th>
+            <th>预设 ID</th>
+            <th>基础轮廓</th>
+            <th>力度 Intensity</th>
+            <th>锐度 Sharpness</th>
+            <th>手感特征与适用场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>段落青轴</strong></td>
+            <td><code>clicky-blue</code></td>
+            <td>机械（#1）</td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:86%"></span></div><span class="meter-num">86%</span></div></td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:96%"></span></div><span class="meter-num">96%</span></div></td>
+            <td>清脆高频二段确认 · 适合高速节奏盲打</td>
+          </tr>
+          <tr>
+            <td><strong>线性红轴</strong></td>
+            <td><code>linear-red</code></td>
+            <td>轻脆（#0）</td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:56%"></span></div><span class="meter-num">56%</span></div></td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:68%"></span></div><span class="meter-num">68%</span></div></td>
+            <td>直上直下轻盈顺滑 · 长时间输入不累手</td>
+          </tr>
+          <tr>
+            <td><strong>微段茶轴</strong></td>
+            <td><code>tactile-brown</code></td>
+            <td>轻脆（#0）</td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:68%"></span></div><span class="meter-num">68%</span></div></td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:80%"></span></div><span class="meter-num">80%</span></div></td>
+            <td>柔和微段落回馈 · 办公聊天均衡手感</td>
+          </tr>
+          <tr>
+            <td><strong>静电容 45g</strong></td>
+            <td><code>topre-45g</code></td>
+            <td>静谧（#2）</td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:46%"></span></div><span class="meter-num">46%</span></div></td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:34%"></span></div><span class="meter-num">34%</span></div></td>
+            <td>温润柔韧胶碗回弹 · 深夜静谧不扰人</td>
+          </tr>
+          <tr>
+            <td><strong>客制麻将音</strong></td>
+            <td><code>thocky-pom</code></td>
+            <td>机械（#1）</td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:76%"></span></div><span class="meter-num">76%</span></div></td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:52%"></span></div><span class="meter-num">52%</span></div></td>
+            <td>饱满厚实低频落锤 · 扎实触底颗粒感</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. 4 Pro Material Keycap Palettes -->
+  <div id="themes" class="section-head">
+    <span class="pill">Mosto Pro 精工键帽色板</span>
+    <h2>4 套 Pro 材质键帽色板</h2>
+    <p>除免费的「默认工坊原色（<code>themeId = 0</code>）」外，Mosto Pro 一次性解锁 4 套硬件级工艺色板，全部采用本机矢量渲染、零位图内存开销。</p>
+  </div>
+  <section class="theme-grid" aria-label="4 套 Pro 材质键帽色板">
+    <article class="card theme-card">
+      <div class="theme-head">
+        <h3>1. 哑光黑曜</h3>
+        <span class="theme-code">MATTE OBSIDIAN · ID #1</span>
+      </div>
+      <div class="keycap-stage" style="background:#111216">
+        <div class="mini-cap" style="background:#262932;color:#F1F2F6">Q</div>
+        <div class="mini-cap" style="background:#262932;color:#F1F2F6">W</div>
+        <div class="mini-cap" style="background:#181A21;color:#F1F2F6">符</div>
+        <div class="mini-cap" style="background:#D9A441;color:#16130E">确认</div>
+      </div>
+      <p style="margin:0;color:var(--sub);font-size:14px">微珠喷砂碳黑键帽 · 暖琥珀确认键点睛，暗光环境下低眩光高辨识。</p>
+      <div class="swatch-row">
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#111216"></span>底壳 #111216</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#262932"></span>键帽 #262932</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#181A21"></span>功能 #181A21</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#D9A441"></span>强调 #D9A441</span>
+      </div>
+    </article>
+
+    <article class="card theme-card">
+      <div class="theme-head">
+        <h3>2. 阳极钛灰</h3>
+        <span class="theme-code">ANODIZED TITANIUM · ID #2</span>
+      </div>
+      <div class="keycap-stage" style="background:#262A30">
+        <div class="mini-cap" style="background:#454B54;color:#F4F6F9">Q</div>
+        <div class="mini-cap" style="background:#454B54;color:#F4F6F9">W</div>
+        <div class="mini-cap" style="background:#30353D;color:#F4F6F9">符</div>
+        <div class="mini-cap" style="background:#CFD6E0;color:#15181D">确认</div>
+      </div>
+      <p style="margin:0;color:var(--sub);font-size:14px">原色拉丝钛金属光泽 · 冷调枪灰功能键，呼应钛金属中框工业质感。</p>
+      <div class="swatch-row">
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#262A30"></span>底壳 #262A30</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#454B54"></span>键帽 #454B54</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#30353D"></span>功能 #30353D</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#CFD6E0"></span>强调 #CFD6E0</span>
+      </div>
+    </article>
+
+    <article class="card theme-card">
+      <div class="theme-head">
+        <h3>3. 复古奶白</h3>
+        <span class="theme-code">RETRO CREAM · ID #3</span>
+      </div>
+      <div class="keycap-stage" style="background:#E8E1D3">
+        <div class="mini-cap" style="background:#FDF9F0;color:#2C251D">Q</div>
+        <div class="mini-cap" style="background:#FDF9F0;color:#2C251D">W</div>
+        <div class="mini-cap" style="background:#D8CEBC;color:#2C251D">符</div>
+        <div class="mini-cap" style="background:#A85838;color:#FFFBF5">确认</div>
+      </div>
+      <p style="margin:0;color:var(--sub);font-size:14px">PBT 经典米白热升华 · 陶土棕复古回车，致敬经典客制化双色注塑键帽。</p>
+      <div class="swatch-row">
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#E8E1D3"></span>底壳 #E8E1D3</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#FDF9F0"></span>键帽 #FDF9F0</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#D8CEBC"></span>功能 #D8CEBC</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#A85838"></span>强调 #A85838</span>
+      </div>
+    </article>
+
+    <article class="card theme-card">
+      <div class="theme-head">
+        <h3>4. 深海松石</h3>
+        <span class="theme-code">ABYSS TEAL · ID #4</span>
+      </div>
+      <div class="keycap-stage" style="background:#0E2229">
+        <div class="mini-cap" style="background:#1B3B46;color:#E7F6F5">Q</div>
+        <div class="mini-cap" style="background:#1B3B46;color:#E7F6F5">W</div>
+        <div class="mini-cap" style="background:#102830;color:#E7F6F5">符</div>
+        <div class="mini-cap" style="background:#46C4B6;color:#091C1F">确认</div>
+      </div>
+      <p style="margin:0;color:var(--sub);font-size:14px">深潜松石蓝阳极底壳 · 冰川薄荷高对比确认键，冷冽通透不刺眼。</p>
+      <div class="swatch-row">
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#0E2229"></span>底壳 #0E2229</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#1B3B46"></span>键帽 #1B3B46</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#102830"></span>功能 #102830</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#46C4B6"></span>强调 #46C4B6</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3. 4 Curated Offline Industry Lexicons -->
+  <div id="lexicons" class="section-head">
+    <span class="pill">零磁盘 I/O · 内存只读词单</span>
+    <h2>4 大行业离线词单说明</h2>
+    <p>每套行业词单均精选 50 条高频 2–6 字专业短语并自带标准拼音与权重，直接常驻只读内存段，按位掩码（<code>bitMask</code>）即时开关，绝不联网拉取。</p>
+  </div>
+  <section class="pack-grid" aria-label="4 大行业离线词单说明">
+    <article class="card pack-card">
+      <span class="pill">ai-dev · bit 0 · 50 词条</span>
+      <h3>AI 与软件研发</h3>
+      <p>大模型推理、架构工程与敏捷协作常用术语，免去长专业词逐字拼凑。</p>
+      <div class="word-tags">
+        <span class="word-tag">提示词工程</span>
+        <span class="word-tag">多模态推理</span>
+        <span class="word-tag">向量数据库</span>
+        <span class="word-tag">智能体工作流</span>
+        <span class="word-tag">灰度放量</span>
+        <span class="word-tag">零拷贝映射</span>
+        <span class="word-tag">端侧部署</span>
+        <span class="word-tag">可观测性</span>
+      </div>
+    </article>
+
+    <article class="card pack-card">
+      <span class="pill">cross-border · bit 1 · 50 词条</span>
+      <h3>跨境电商与外贸</h3>
+      <p>选品清关、海外仓履约与供应链核算词单，覆盖日常出海运营全链路。</p>
+      <div class="word-tags">
+        <span class="word-tag">双清包税</span>
+        <span class="word-tag">头程物流</span>
+        <span class="word-tag">海外仓备货</span>
+        <span class="word-tag">尾程派送</span>
+        <span class="word-tag">清关单证</span>
+        <span class="word-tag">独立站转化</span>
+        <span class="word-tag">保税仓直发</span>
+        <span class="word-tag">退货换标</span>
+      </div>
+    </article>
+
+    <article class="card pack-card">
+      <span class="pill">med-academic · bit 2 · 50 词条</span>
+      <h3>医疗健康与学术</h3>
+      <p>常见体检指标、临床科室与论文写作短语，减少医学与统计名词误选。</p>
+      <div class="word-tags">
+        <span class="word-tag">幽门螺杆菌</span>
+        <span class="word-tag">甲状腺结节</span>
+        <span class="word-tag">随机对照试验</span>
+        <span class="word-tag">显著性差异</span>
+        <span class="word-tag">置信区间</span>
+        <span class="word-tag">糖化血红蛋白</span>
+        <span class="word-tag">文献综述</span>
+        <span class="word-tag">同行评审</span>
+      </div>
+    </article>
+
+    <article class="card pack-card">
+      <span class="pill">gba-life · bit 3 · 50 词条</span>
+      <h3>粤港澳生活日常</h3>
+      <p>口岸通关、湾区通勤与广式饮食高频词，贴合大湾区双城日常交流。</p>
+      <div class="word-tags">
+        <span class="word-tag">港车北上</span>
+        <span class="word-tag">深中通道</span>
+        <span class="word-tag">福田口岸</span>
+        <span class="word-tag">深圳湾口岸</span>
+        <span class="word-tag">一盅两件</span>
+        <span class="word-tag">干炒牛河</span>
+        <span class="word-tag">社康中心</span>
+        <span class="word-tag">八号风球</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. Zero-Network MSTO1: Sync Protocol -->
+  <div id="sync-protocol" class="section-head">
+    <span class="pill">零 App Group · 零完全访问 · 零联网</span>
+    <h2><code>MSTO1:</code> 同步舱零联网协议原理</h2>
+    <p>为守住物理级零联网与零共享容器边界，Mosto键盘刻意不申请 <code>com.apple.security.application-groups</code>，而是通过伴侣应用内同步舱文本框将 32 字节校验令牌直接交给系统键盘扩展读取并瞬间清除。</p>
+  </div>
+  <section class="card">
+    <div class="token-banner" aria-label="MSTO1 令牌线格式示例">MSTO1:010F01035C03C00000000F4A2C  (固定 32 字节 ASCII = 6 字节前缀 + 26 位大写十六进制)</div>
+    <div class="proto-grid">
+      <div class="table-wrap">
+        <table aria-label="MSTO1 13 字节二进制载荷结构">
+          <thead>
+            <tr>
+              <th>字节偏移</th>
+              <th>字段含义</th>
+              <th>编码说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>[0]</code></td>
+              <td>协议版本</td>
+              <td>固定 <code>0x01</code>，向前兼容校验</td>
+            </tr>
+            <tr>
+              <td><code>[1]</code></td>
+              <td>状态标志位</td>
+              <td><code>bit0</code> Pro 解锁 · <code>bit1/2</code> 自定义力度/锐度 · <code>bits3..5</code> 材质主题 ID（0–4）</td>
+            </tr>
+            <tr>
+              <td><code>[2]</code></td>
+              <td>基础触感档位</td>
+              <td><code>0</code> 轻脆 · <code>1</code> 机械 · <code>2</code> 静谧</td>
+            </tr>
+            <tr>
+              <td><code>[3..4]</code></td>
+              <td>触感力度</td>
+              <td>大端 <code>UInt16</code> 千分比（0–1000）；<code>0xFFFF</code> 表示跟随默认档位</td>
+            </tr>
+            <tr>
+              <td><code>[5..6]</code></td>
+              <td>触感锐度</td>
+              <td>大端 <code>UInt16</code> 千分比（0–1000）；<code>0xFFFF</code> 表示跟随默认档位</td>
+            </tr>
+            <tr>
+              <td><code>[7..10]</code></td>
+              <td>行业词单掩码</td>
+              <td>大端 <code>UInt32</code> 位掩码，按位开启 4 大离线行业词单</td>
+            </tr>
+            <tr>
+              <td><code>[11..12]</code></td>
+              <td>完整性校验</td>
+              <td><code>CRC16-CCITT (0x1021, init 0xFFFF)</code> 覆盖 <code>MSTO1:</code> + <code>[0..10]</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin:0 0 10px;font-size:17px">四步零权限本地同步闭环</h3>
+        <ol class="steps">
+          <li><strong>工坊本地编码：</strong>在伴侣应用内选定轴体配方、材质键帽与行业词单后，纯本地打包为 32 字节 <code>MSTO1:...</code> 校验串。</li>
+          <li><strong>同步舱文本框传递：</strong>打开伴侣应用内置的「同步舱」输入框并切出 Mosto键盘，不经过任何网络服务器、系统剪贴板或 App Group 容器。</li>
+          <li><strong>键盘扩展瞬时验签：</strong>键盘扩展仅检查光标前末尾 32 字节，校验前缀、版本号与 CRC16 通过后写入键盘自身私有沙盒配置。</li>
+          <li><strong>自动清除与反馈：</strong>写入完成后立即回删令牌文本并触发确认提示，正常聊天与日常输入绝不误触发。</li>
+        </ol>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="index.html#audit">查看 Mach-O 公开安全审计</a>
+          <a class="btn btn-secondary" href="index.html">返回 Mosto键盘首页</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="footer-brand"><a href="https://mostoworks.com/" aria-label="磨石工坊 · Mosto Works" style="text-decoration:none"><picture><source srcset="brand/mosto-works-lockup-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-lockup.svg" alt="磨石工坊 · Mosto Works" height="22"></picture></a><span>Mosto键盘 · 纯离线零追踪 · © 2026 磨石工坊 · Mosto Works</span></div><div class="footer-links"><a href="https://mostoworks.com/">磨石工坊总站</a><a href="index.html">首页</a><a href="recipes.html">工坊生态</a><a href="https://github.com/mjuvdeysii/mosto-keyboard-audit" target="_blank" rel="noopener noreferrer">公开安全审计</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">第三方致谢与合规声明</a><a href="index.html#support">官方支持</a></div></footer>
+</main>
+<script>
+(function(){
+  function getS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function setS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var saved = getS("mosto-theme");
+  var isDark = saved ? saved === "dark" : prefersDark;
+  var btn = document.getElementById("kb-theme-btn");
+  function apply(d){
+    isDark = d; setS("mosto-theme", d ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+    if(btn) btn.textContent = d ? "浅色" : "深色";
+  }
+  apply(isDark);
+  if(btn) btn.addEventListener("click", function(){ apply(!isDark); });
+})();
+</script>
+</body>
+</html>
