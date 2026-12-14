@@ -1,1 +1,23 @@
-Run `bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa` on macOS to generate a local Mach-O & entitlements audit report for your downloaded App Store / TestFlight build.
+==================================================================
+ Mosto键盘 (Mosto Works) — Independent Binary Zero-Network Audit
+==================================================================
+Audited Keyboard Extension : MossOttoKeyboard.app/PlugIns/MossOttoKeyboardExt.appex/MossOttoKeyboardExt
+Keyboard Binary SHA-256    : b8e84215cae195c0c2b829cdab43fa018d327cd1be09c7c4d69bdac549c83c75
+Companion App SHA-256      : 3eb353d81dc7518400360375b29ed2178c3ccf674a84390fdaaefee8e8bddbc0
+Offline Lexicon SHA-256    : b94a1096346e1f72cdcb4659f29ad21289032d0b9829872f8b50b9a83802c516
+Offline Grammar SHA-256    : 8afe3a20883c5efedf7a778d157cda5b997bd307a794018a6e8d823843ec3713
+Offline English SHA-256    : bc3898270e2f1a1500cc3a398eb4150cf505e38338efb5e37fce60ed84102c97
+Offline Strokes SHA-256    : 690ec8ab607cf107a84fb766b4f4bc32dd01a7719aa9ccf029e214fc712b68a0
+------------------------------------------------------------------
+PASS  keyboard.otool_zero_network_and_tracking_frameworks
+PASS  keyboard.nm_zero_socket_and_pasteboard_symbols
+PASS  keyboard.codesign_zero_network_and_zero_appgroup
+PASS  manifest.keyboard_privacy_tracking_false
+PASS  manifest.keyboard_zero_collected_data_types
+PASS  manifest.companion_privacy_tracking_false
+PASS  manifest.companion_zero_collected_data_types
+PASS  companion.otool_zero_network_webview_and_ad_tracking
+PASS  companion.nm_zero_urlsession_and_webview
+PASS  companion.codesign_zero_appgroup
+------------------------------------------------------------------
+ALL INDEPENDENT BINARY PRIVACY & ZERO-NETWORK CHECKS PASSED (0 violations)
