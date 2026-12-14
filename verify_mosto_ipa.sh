@@ -68,6 +68,15 @@ fi
 if [[ -f "$APPEX_DIR/lexicon.bin" ]]; then
   echo "Offline Lexicon SHA-256    : $(shasum -a 256 "$APPEX_DIR/lexicon.bin" | awk '{print $1}')"
 fi
+if [[ -f "$APPEX_DIR/grammar.gram" ]]; then
+  echo "Offline Grammar SHA-256    : $(shasum -a 256 "$APPEX_DIR/grammar.gram" | awk '{print $1}')"
+fi
+if [[ -f "$APPEX_DIR/english.bin" ]]; then
+  echo "Offline English SHA-256    : $(shasum -a 256 "$APPEX_DIR/english.bin" | awk '{print $1}')"
+fi
+if [[ -f "$APPEX_DIR/strokes.bin" ]]; then
+  echo "Offline Strokes SHA-256    : $(shasum -a 256 "$APPEX_DIR/strokes.bin" | awk '{print $1}')"
+fi
 echo "------------------------------------------------------------------"
 
 # 1. Keyboard Extension Linked Frameworks (otool -L)
@@ -94,34 +103,51 @@ else
   pass "keyboard.codesign_zero_network_and_zero_appgroup"
 fi
 
-# 4. Privacy Manifest (PrivacyInfo.xcprivacy) verification when Companion .app is present
-if [[ -n "$APP_DIR" && -f "$APP_DIR/PrivacyInfo.xcprivacy" ]]; then
-  if grep -q "<key>NSPrivacyTracking</key>" "$APP_DIR/PrivacyInfo.xcprivacy" && \
-     grep -A1 "<key>NSPrivacyTracking</key>" "$APP_DIR/PrivacyInfo.xcprivacy" | grep -q "<false/>"; then
-    pass "manifest.privacy_tracking_false"
-  else
-    fail "manifest.privacy_tracking_false" "NSPrivacyTracking is not false"
+# 4. Privacy Manifest (PrivacyInfo.xcprivacy) verification for BOTH Keyboard Extension and Companion App
+verify_privacy_manifest() {
+  local label="$1"
+  local plist="$2"
+  if [[ ! -f "$plist" ]]; then
+    fail "manifest.${label}_exists" "Missing $plist"
+    return
   fi
-  if grep -A2 "<key>NSPrivacyCollectedDataTypes</key>" "$APP_DIR/PrivacyInfo.xcprivacy" | grep -q "<array/>"; then
-    pass "manifest.zero_collected_data_types"
+  if grep -q "<key>NSPrivacyTracking</key>" "$plist" && \
+     grep -A1 "<key>NSPrivacyTracking</key>" "$plist" | grep -q "<false/>"; then
+    pass "manifest.${label}_privacy_tracking_false"
   else
-    fail "manifest.zero_collected_data_types" "NSPrivacyCollectedDataTypes is not empty"
+    fail "manifest.${label}_privacy_tracking_false" "NSPrivacyTracking is not false in $plist"
   fi
+  if grep -A2 "<key>NSPrivacyCollectedDataTypes</key>" "$plist" | grep -q "<array/>"; then
+    pass "manifest.${label}_zero_collected_data_types"
+  else
+    fail "manifest.${label}_zero_collected_data_types" "NSPrivacyCollectedDataTypes is not empty in $plist"
+  fi
+}
+
+verify_privacy_manifest "keyboard" "$APPEX_DIR/PrivacyInfo.xcprivacy"
+if [[ -n "$APP_DIR" ]]; then
+  verify_privacy_manifest "companion" "$APP_DIR/PrivacyInfo.xcprivacy"
 fi
 
-# 5. Companion App Binary Isolation (zero URLSession / WebKit / AdSupport; only Apple StoreKit allowed)
+# 5. Companion App Binary & Entitlements Isolation (zero CFNetwork / Network / URLSession / WebKit / AdSupport / App Groups; only Apple StoreKit allowed)
 if [[ -n "$APP_DIR" && -f "$APP_DIR/MossOttoKeyboard" ]]; then
   APP_LIBS="$(otool -L "$APP_DIR/MossOttoKeyboard")"
-  if echo "$APP_LIBS" | grep -E "WebKit|SafariServices|AdSupport|AppTrackingTransparency" >/dev/null 2>&1; then
-    fail "companion.otool_zero_webview_and_ad_tracking" "$APP_LIBS"
+  if echo "$APP_LIBS" | grep -E "CFNetwork|Network\.framework|WebKit|SafariServices|AdSupport|AppTrackingTransparency" >/dev/null 2>&1; then
+    fail "companion.otool_zero_network_webview_and_ad_tracking" "$APP_LIBS"
   else
-    pass "companion.otool_zero_webview_and_ad_tracking"
+    pass "companion.otool_zero_network_webview_and_ad_tracking"
   fi
   APP_SYMS="$(nm -u "$APP_DIR/MossOttoKeyboard" 2>/dev/null || true)"
   if echo "$APP_SYMS" | grep -E "NSURLSession|NSURLConnection|WKWebView|SFSafariViewController" >/dev/null 2>&1; then
     fail "companion.nm_zero_urlsession_and_webview" "Forbidden URLSession/WebView symbol imported by Companion App"
   else
     pass "companion.nm_zero_urlsession_and_webview"
+  fi
+  APP_ENT="$(codesign -d --entitlements :- "$APP_DIR" 2>/dev/null || true)"
+  if echo "$APP_ENT" | grep -E "com\.apple\.security\.application-groups" >/dev/null 2>&1; then
+    fail "companion.codesign_zero_appgroup" "$APP_ENT"
+  else
+    pass "companion.codesign_zero_appgroup"
   fi
 fi
 

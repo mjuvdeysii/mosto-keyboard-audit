@@ -14,8 +14,8 @@ Structure and Usage in Mosto键盘:
     BMP, Extension A, and Extensions B–I (covering personal/household names, regional dialect characters,
     chemical elements, and archaic characters across all 414 canonical Mandarin syllables, with unrenderable
     tofu glyphs excluded at build time).
-- Multi-character lexicon (`2..4` characters in main table, 343,500 total entries, plus zero-copy `"PHRS"`
-  block with 4,325 4–15 character idioms/proverbs/spoken phrases and 18,179 couplet/xiehouyu continuations)
+- Multi-character lexicon (`2..4` characters in main table, 344,052 total entries, plus zero-copy `"PHRS"`
+  block with 4,573 4–15 character idioms/proverbs/spoken phrases and 18,268 couplet/xiehouyu continuations)
   composed of normative dictionary headwords, all 30,895 authoritative idioms, 2016–2026 settled era vocabulary,
   national geography, healthcare, consumer & civic terms, and polyphone dual-readings.
 - Longer phrases and sentences are segmented dynamically on-device via `1..4`-character Viterbi

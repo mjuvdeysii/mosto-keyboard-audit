@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>磨石工坊 · 轴体调音配方、材质主题与行业词单生态 · Mosto键盘</title>
-<meta name="description" content="磨石工坊 Mosto键盘纯静态零后端生态页：5 组大师客制轴体触感调音配方、4 套 Pro 材质键帽色板、4 大行业离线词单说明与零联网 MSTO1: 同步协议原理。">
+<meta name="description" content="磨石工坊 Mosto键盘纯静态零后端生态页：5 组客制机械轴体触感参数、4 套 Pro 材质键帽昼夜色板、4 大行业离线词单、纯离线手写识字与离线草稿说明，以及零联网 MSTO2: SipHash-2-4 鉴权同步协议原理。">
 <link rel="canonical" href="https://mostoworks.com/keyboard/recipes.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="磨石工坊 · Mosto Works">
 <meta property="og:title" content="磨石工坊 · 轴体调音配方、材质主题与行业词单生态">
-<meta property="og:description" content="5 组大师轴体参数表、4 套 Pro 材质键帽色板、4 大行业离线词单与零 App Group MSTO1: 同步原理。">
+<meta property="og:description" content="5 组客制轴体参数表、4 套 Pro 材质键帽昼夜色板、4 大行业离线词单、纯离线手写与离线草稿、零 App Group MSTO2: 鉴权同步原理。">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)">
@@ -276,19 +276,33 @@ tr:last-child td{border-bottom:none}
   color:var(--sub);
   letter-spacing:.06em;
 }
+.stage-pair{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+}
 .keycap-stage{
   border-radius:14px;
-  padding:14px;
+  padding:11px 12px;
   display:grid;
-  grid-template-columns:1fr 1fr 1fr 1.25fr;
-  gap:8px;
+  grid-template-columns:auto 1fr 1fr 1fr 1.25fr;
+  align-items:center;
+  gap:7px;
   border:1px solid rgba(128,128,128,.22);
+}
+.stage-tag{
+  font-size:11px;
+  font-weight:700;
+  padding:3px 7px;
+  border-radius:6px;
+  letter-spacing:.04em;
+  opacity:.86;
 }
 .mini-cap{
   border-radius:8px;
-  padding:11px 6px;
+  padding:9px 5px;
   text-align:center;
-  font-size:13px;
+  font-size:12.5px;
   font-weight:700;
   letter-spacing:.02em;
   box-shadow:0 2px 0 rgba(0,0,0,.22);
@@ -335,7 +349,7 @@ tr:last-child td{border-bottom:none}
   color:var(--ink);
 }
 
-/* MSTO1 protocol */
+/* MSTO2 protocol */
 .token-banner{
   font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
   font-size:14px;
@@ -395,32 +409,33 @@ footer{
     <div class="hero-badges">
       <span class="pill">纯静态 · 零后端</span>
       <span class="pill">磨石工坊 · Mosto Studio</span>
-      <span class="pill">零 App Group · MSTO1 离线同步</span>
+      <span class="pill">零 App Group · MSTO2 鉴权离线同步</span>
     </div>
     <h1>磨石工坊 · 轴体调音配方、材质主题与行业词单生态</h1>
-    <p>所有客制触感参数、精工键帽色板与 4 大行业离线词单均直接内置于 Mosto键盘应用包内，不依赖任何云端下发或账号登录；伴侣应用与系统键盘扩展通过 32 字节 <code>MSTO1:</code> 本地信道完成即时无感同步。</p>
+    <p>所有客制触感参数、精工键帽色板与 4 大行业离线词单均直接内置于 Mosto键盘应用包内，不依赖任何云端下发或账号登录；伴侣应用与系统键盘扩展通过 44 字节 <code>MSTO2:</code> SipHash-2-4 密钥鉴权本地信道完成零抖动无感同步。</p>
     <div class="anchor-pills">
-      <a class="btn btn-primary" href="#switches">5 组大师轴体参数</a>
+      <a class="btn btn-primary" href="#switches">5 组客制轴体参数</a>
       <a class="btn btn-secondary" href="#themes">4 套 Pro 材质色板</a>
       <a class="btn btn-secondary" href="#lexicons">4 大行业离线词单</a>
-      <a class="btn btn-secondary" href="#sync-protocol">MSTO1: 同步原理</a>
+      <a class="btn btn-secondary" href="#handwriting">离线手写与草稿</a>
+      <a class="btn btn-secondary" href="#sync-protocol">MSTO2: 同步原理</a>
     </div>
   </section>
 
   <!-- 1. 5 Master Tactile Switch Recipes -->
   <div id="switches" class="section-head">
-    <span class="pill">CoreHaptics 触感调音配方</span>
-    <h2>5 组大师轴体参数表</h2>
-    <p>在伴侣应用「触感与盲打热区工坊」内可一键试打并微调无级力度（Intensity）与锐度（Sharpness），同步至系统键盘后即刻生效。</p>
+    <span class="pill">Taptic Engine 原生触感配方（零 CoreHaptics · 零 AVAudioSession）</span>
+    <h2>5 组客制机械轴体参数表</h2>
+    <p>与免费「清脆 / 果冻 / 静谧」三档原生震感独立共存、互不覆盖；全站采用现代系统按键音 <code>1123 / 1155 / 1156</code> 与原生 UIKit Taptic 波形调校。在伴侣应用欢迎页或 Mosto Pro 预览页可直接点击键帽试敲 5 种客制轴体，并通过 <code>MSTO2:</code> 本地同步至系统键盘即刻生效（亦可在键盘设置面板直接切换）。</p>
   </div>
   <section class="card">
     <div class="table-wrap">
-      <table aria-label="5 组大师客制轴体 CoreHaptics 调音参数表">
+      <table aria-label="5 组客制机械轴体 Taptic Engine 调音参数表">
         <thead>
           <tr>
             <th>轴体配方</th>
             <th>预设 ID</th>
-            <th>基础轮廓</th>
+            <th>基准档位</th>
             <th>力度 Intensity</th>
             <th>锐度 Sharpness</th>
             <th>手感特征与适用场景</th>
@@ -430,42 +445,42 @@ footer{
           <tr>
             <td><strong>段落青轴</strong></td>
             <td><code>clicky-blue</code></td>
-            <td>机械（#1）</td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:86%"></span></div><span class="meter-num">86%</span></div></td>
+            <td>清脆（#0）</td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:94%"></span></div><span class="meter-num">94%</span></div></td>
             <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:96%"></span></div><span class="meter-num">96%</span></div></td>
-            <td>清脆高频二段确认 · 适合高速节奏盲打</td>
+            <td>清脆二段确认 · 适合高速节奏盲打</td>
           </tr>
           <tr>
             <td><strong>线性红轴</strong></td>
             <td><code>linear-red</code></td>
-            <td>轻脆（#0）</td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:56%"></span></div><span class="meter-num">56%</span></div></td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:68%"></span></div><span class="meter-num">68%</span></div></td>
-            <td>直上直下轻盈顺滑 · 长时间输入不累手</td>
+            <td>清脆（#0）</td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:78%"></span></div><span class="meter-num">78%</span></div></td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:64%"></span></div><span class="meter-num">64%</span></div></td>
+            <td>轻快顺滑直上直下 · 长时间输入不累手</td>
           </tr>
           <tr>
             <td><strong>微段茶轴</strong></td>
             <td><code>tactile-brown</code></td>
-            <td>轻脆（#0）</td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:68%"></span></div><span class="meter-num">68%</span></div></td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:80%"></span></div><span class="meter-num">80%</span></div></td>
-            <td>柔和微段落回馈 · 办公聊天均衡手感</td>
+            <td>清脆（#0）</td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:84%"></span></div><span class="meter-num">84%</span></div></td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:76%"></span></div><span class="meter-num">76%</span></div></td>
+            <td>均衡微段落回馈 · 办公聊天百搭手感</td>
           </tr>
           <tr>
             <td><strong>静电容 45g</strong></td>
             <td><code>topre-45g</code></td>
             <td>静谧（#2）</td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:46%"></span></div><span class="meter-num">46%</span></div></td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:34%"></span></div><span class="meter-num">34%</span></div></td>
-            <td>温润柔韧胶碗回弹 · 深夜静谧不扰人</td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:86%"></span></div><span class="meter-num">86%</span></div></td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:12%"></span></div><span class="meter-num">12%</span></div></td>
+            <td>柔和胶碗回弹 · 深夜静谧不扰人</td>
           </tr>
           <tr>
-            <td><strong>客制麻将音</strong></td>
+            <td><strong>客制麻将轴</strong></td>
             <td><code>thocky-pom</code></td>
-            <td>机械（#1）</td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:76%"></span></div><span class="meter-num">76%</span></div></td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:52%"></span></div><span class="meter-num">52%</span></div></td>
-            <td>饱满厚实低频落锤 · 扎实触底颗粒感</td>
+            <td>静谧（#2）</td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:90%"></span></div><span class="meter-num">90%</span></div></td>
+            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:24%"></span></div><span class="meter-num">24%</span></div></td>
+            <td>厚实低频触底 · 饱满麻将轴颗粒感</td>
           </tr>
         </tbody>
       </table>
@@ -474,88 +489,136 @@ footer{
 
   <!-- 2. 4 Pro Material Keycap Palettes -->
   <div id="themes" class="section-head">
-    <span class="pill">Mosto Pro 精工键帽色板</span>
-    <h2>4 套 Pro 材质键帽色板</h2>
-    <p>除免费的「默认工坊原色（<code>themeId = 0</code>）」外，Mosto Pro 一次性解锁 4 套硬件级工艺色板，全部采用本机矢量渲染、零位图内存开销。</p>
+    <span class="pill">Mosto Pro 2.0 单源精工键帽色板</span>
+    <h2>4 套 Pro 材质键帽昼夜色板</h2>
+    <p>除免费内置的「默认原色（<code>themeId = 0</code>，昼：素陶骨瓷磨砂白 <code>#F2F4F8</code> / 夜：深空石墨铝灰 <code>#444852</code>）」外，Mosto Pro 一次性解锁 4 套两平面光学材质色板，与 iOS 昼夜 Liquid Glass 原生融为一体，零位图内存开销。</p>
   </div>
-  <section class="theme-grid" aria-label="4 套 Pro 材质键帽色板">
+  <section class="theme-grid" aria-label="4 套 Pro 材质键帽昼夜色板">
     <article class="card theme-card">
       <div class="theme-head">
         <h3>1. 哑光黑曜</h3>
-        <span class="theme-code">MATTE OBSIDIAN · ID #1</span>
+        <span class="theme-code">LEICA M11 · ID #1</span>
       </div>
-      <div class="keycap-stage" style="background:#111216">
-        <div class="mini-cap" style="background:#262932;color:#F1F2F6">Q</div>
-        <div class="mini-cap" style="background:#262932;color:#F1F2F6">W</div>
-        <div class="mini-cap" style="background:#181A21;color:#F1F2F6">符</div>
-        <div class="mini-cap" style="background:#D9A441;color:#16130E">确认</div>
+      <div class="stage-pair">
+        <div class="keycap-stage" style="background:#DCDFE4">
+          <span class="stage-tag" style="background:rgba(21,22,24,.09);color:#151618">昼</span>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#ECEEF1,#DFE2E7);color:#151618">Q</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#ECEEF1,#DFE2E7);color:#151618">W</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#C8CCD3,#B9BEC6);color:#202226">符</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#87621B,#6D4E13);color:#FFFDF8">确认</div>
+        </div>
+        <div class="keycap-stage" style="background:#161618">
+          <span class="stage-tag" style="background:rgba(246,244,239,.12);color:#F6F4EF">夜</span>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#3A3A3D,#2F2F32);color:#F6F4EF">Q</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#3A3A3D,#2F2F32);color:#F6F4EF">W</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#29292C,#222225);color:#E2E0DB">符</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#CFA455,#B3883A);color:#171512">确认</div>
+        </div>
       </div>
-      <p style="margin:0;color:var(--sub);font-size:14px">微珠喷砂碳黑键帽 · 暖琥珀确认键点睛，暗光环境下低眩光高辨识。</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">昼：徕卡银铬机顶配香槟金确认键，清透融入浅色系统玻璃；夜：中性阳极碳黑配拉丝香槟金，全天候高对比护眼。</p>
       <div class="swatch-row">
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#111216"></span>底壳 #111216</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#262932"></span>键帽 #262932</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#181A21"></span>功能 #181A21</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#D9A441"></span>强调 #D9A441</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#DCDFE4"></span>昼底 #DCDFE4</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#ECEEF1"></span>昼帽 #ECEEF1</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#87621B"></span>昼金 #87621B</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#161618"></span>夜底 #161618</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#3A3A3D"></span>夜帽 #3A3A3D</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#CFA455"></span>夜金 #CFA455</span>
       </div>
     </article>
 
     <article class="card theme-card">
       <div class="theme-head">
         <h3>2. 阳极钛灰</h3>
-        <span class="theme-code">ANODIZED TITANIUM · ID #2</span>
+        <span class="theme-code">GRADE-5 TITANIUM · ID #2</span>
       </div>
-      <div class="keycap-stage" style="background:#262A30">
-        <div class="mini-cap" style="background:#454B54;color:#F4F6F9">Q</div>
-        <div class="mini-cap" style="background:#454B54;color:#F4F6F9">W</div>
-        <div class="mini-cap" style="background:#30353D;color:#F4F6F9">符</div>
-        <div class="mini-cap" style="background:#CFD6E0;color:#15181D">确认</div>
+      <div class="stage-pair">
+        <div class="keycap-stage" style="background:#E0DDD6">
+          <span class="stage-tag" style="background:rgba(26,25,23,.09);color:#1A1917">昼</span>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#F2EFE9,#E5E1D9);color:#1A1917">Q</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#F2EFE9,#E5E1D9);color:#1A1917">W</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#D4D0C7,#C6C1B7);color:#2A2825">符</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#2B5B8F,#204875);color:#FFFFFF">确认</div>
+        </div>
+        <div class="keycap-stage" style="background:#1B1A18">
+          <span class="stage-tag" style="background:rgba(245,243,238,.12);color:#F5F3EE">夜</span>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#474541,#3D3B37);color:#F5F3EE">Q</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#474541,#3D3B37);color:#F5F3EE">W</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#32302D,#282724);color:#E2E0D9">符</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#3568A3,#29558A);color:#FFFFFF">确认</div>
+        </div>
       </div>
-      <p style="margin:0;color:var(--sub);font-size:14px">原色拉丝钛金属光泽 · 冷调枪灰功能键，呼应钛金属中框工业质感。</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">5 级原色喷砂钛金属 · 昼夜温润金属质感与精工蓝钢确认键，深色模式自动切为暗枪灰钛。</p>
       <div class="swatch-row">
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#262A30"></span>底壳 #262A30</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#454B54"></span>键帽 #454B54</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#30353D"></span>功能 #30353D</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#CFD6E0"></span>强调 #CFD6E0</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#E0DDD6"></span>昼底 #E0DDD6</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#F2EFE9"></span>昼帽 #F2EFE9</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#2B5B8F"></span>昼蓝 #2B5B8F</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#1B1A18"></span>夜底 #1B1A18</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#474541"></span>夜帽 #474541</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#3568A3"></span>夜蓝 #3568A3</span>
       </div>
     </article>
 
     <article class="card theme-card">
       <div class="theme-head">
         <h3>3. 复古奶白</h3>
-        <span class="theme-code">RETRO CREAM · ID #3</span>
+        <span class="theme-code">SOYAMILK PBT · ID #3</span>
       </div>
-      <div class="keycap-stage" style="background:#E8E1D3">
-        <div class="mini-cap" style="background:#FDF9F0;color:#2C251D">Q</div>
-        <div class="mini-cap" style="background:#FDF9F0;color:#2C251D">W</div>
-        <div class="mini-cap" style="background:#D8CEBC;color:#2C251D">符</div>
-        <div class="mini-cap" style="background:#A85838;color:#FFFBF5">确认</div>
+      <div class="stage-pair">
+        <div class="keycap-stage" style="background:#EAE3D7">
+          <span class="stage-tag" style="background:rgba(38,32,26,.09);color:#26201A">昼</span>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#F4EFE4,#E7DFCF);color:#26201A">Q</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#F4EFE4,#E7DFCF);color:#26201A">W</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#D8CEBC,#C9BEAA);color:#332B23">符</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#B5421A,#973411);color:#FFFBF5">确认</div>
+        </div>
+        <div class="keycap-stage" style="background:#1B1815">
+          <span class="stage-tag" style="background:rgba(246,239,228,.12);color:#F6EFE4">夜</span>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#46403A,#3B3530);color:#F6EFE4">Q</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#46403A,#3B3530);color:#F6EFE4">W</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#322D28,#282420);color:#E4DBCE">符</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#B5431B,#963513);color:#FFFBF5">确认</div>
+        </div>
       </div>
-      <p style="margin:0;color:var(--sub);font-size:14px">PBT 经典米白热升华 · 陶土棕复古回车，致敬经典客制化双色注塑键帽。</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">昼：燕麦豆乳 PBT 配博朗信号赤陶确认键；夜：黑胡桃暖石墨护眼态，告别深夜刺眼白砖。</p>
       <div class="swatch-row">
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#E8E1D3"></span>底壳 #E8E1D3</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#FDF9F0"></span>键帽 #FDF9F0</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#D8CEBC"></span>功能 #D8CEBC</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#A85838"></span>强调 #A85838</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#EAE3D7"></span>昼底 #EAE3D7</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#F4EFE4"></span>昼帽 #F4EFE4</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#B5421A"></span>昼陶 #B5421A</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#1B1815"></span>夜底 #1B1815</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#46403A"></span>夜帽 #46403A</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#B5431B"></span>夜陶 #B5431B</span>
       </div>
     </article>
 
     <article class="card theme-card">
       <div class="theme-head">
-        <h3>4. 深海松石</h3>
-        <span class="theme-code">ABYSS TEAL · ID #4</span>
+        <h3>4. 汝窑青瓷</h3>
+        <span class="theme-code">RU CELADON · ID #4</span>
       </div>
-      <div class="keycap-stage" style="background:#0E2229">
-        <div class="mini-cap" style="background:#1B3B46;color:#E7F6F5">Q</div>
-        <div class="mini-cap" style="background:#1B3B46;color:#E7F6F5">W</div>
-        <div class="mini-cap" style="background:#102830;color:#E7F6F5">符</div>
-        <div class="mini-cap" style="background:#46C4B6;color:#091C1F">确认</div>
+      <div class="stage-pair">
+        <div class="keycap-stage" style="background:#D7E6E4">
+          <span class="stage-tag" style="background:rgba(18,36,37,.09);color:#122425">昼</span>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#E5F0EE,#D5E5E2);color:#122425">Q</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#E5F0EE,#D5E5E2);color:#122425">W</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#BFD4D0,#AEC6C1);color:#1B3335">符</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#1B5E63,#13494D);color:#F7FCFC">确认</div>
+        </div>
+        <div class="keycap-stage" style="background:#151E21">
+          <span class="stage-tag" style="background:rgba(238,246,246,.12);color:#EEF6F6">夜</span>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#36484B,#2B3B3E);color:#EEF6F6">Q</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#36484B,#2B3B3E);color:#EEF6F6">W</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#263639,#1E2C2F);color:#D6E6E8">符</div>
+          <div class="mini-cap" style="background:linear-gradient(180deg,#1F686E,#165257);color:#F7FCFC">确认</div>
+        </div>
       </div>
-      <p style="margin:0;color:var(--sub);font-size:14px">深潜松石蓝阳极底壳 · 冰川薄荷高对比确认键，冷冽通透不刺眼。</p>
+      <p style="margin:0;color:var(--sub);font-size:14px">昼：宋代天青影青瓷釉配深窑青确认键；夜：北欧深海玄青釉，零荧光青不刺眼。</p>
       <div class="swatch-row">
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#0E2229"></span>底壳 #0E2229</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#1B3B46"></span>键帽 #1B3B46</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#102830"></span>功能 #102830</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#46C4B6"></span>强调 #46C4B6</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#D7E6E4"></span>昼底 #D7E6E4</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#E5F0EE"></span>昼瓷 #E5F0EE</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#1B5E63"></span>昼青 #1B5E63</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#151E21"></span>夜底 #151E21</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#36484B"></span>夜青 #36484B</span>
+        <span class="swatch-chip"><span class="swatch-dot" style="background:#1F686E"></span>夜亮 #1F686E</span>
       </div>
     </article>
   </section>
@@ -592,10 +655,10 @@ footer{
         <span class="word-tag">头程物流</span>
         <span class="word-tag">海外仓备货</span>
         <span class="word-tag">尾程派送</span>
-        <span class="word-tag">清关单证</span>
+        <span class="word-tag">清关资料</span>
         <span class="word-tag">独立站转化</span>
-        <span class="word-tag">保税仓直发</span>
-        <span class="word-tag">退货换标</span>
+        <span class="word-tag">出口退税率</span>
+        <span class="word-tag">品牌备案</span>
       </div>
     </article>
 
@@ -632,17 +695,36 @@ footer{
     </article>
   </section>
 
-  <!-- 4. Zero-Network MSTO1: Sync Protocol -->
+  <!-- 4. Pure Offline Handwriting & Session-Only Scratchpad -->
+  <div id="handwriting" class="section-head">
+    <span class="pill">免费内置 · 零磁盘零剪贴板</span>
+    <h2>纯离线手写识字与离线草稿</h2>
+    <p>顶栏右侧常驻带防误触保护的静谧画笔入口，无需开启「允许完全访问」即可在键盘内随时书写生僻字或绘制临时草稿；密码等安全输入框会自动隐藏该入口。</p>
+  </div>
+  <section class="pack-grid" aria-label="纯离线手写识字与离线草稿说明">
+    <article class="card pack-card">
+      <span class="pill">strokes.bin · 10,315 笔画模板 · APL §2(b)</span>
+      <h3>纯离线手写识字（带声调注音）</h3>
+      <p>内置 <code>strokes.bin</code> 离线只读笔画模板库（由 AnimCJK <code>graphicsZhHans.txt</code> 与 Make Me a Hanzi <code>graphics.txt</code> 在 Arphic Public License 下构建，零 GPL/LGPL 污染，构建脚本与二进制产物全量公开于审计仓库）。支持倒笔顺、连笔与生僻字识别，候选自带声调拼音注音，选字后自动清画布并无缝续接语境联想。</p>
+    </article>
+    <article class="card pack-card">
+      <span class="pill">会话级纯内存 · 切出即清</span>
+      <h3>离线草稿（三色墨水 · 零落盘）</h3>
+      <p>手写面板同屏一键切换「离线草稿」，提供三色墨水与细/粗笔尖快速记事涂鸦。所有笔迹与草稿数据仅留存于当前输入会话内存，切出面板、切换应用或关闭键盘后立即释放清零——不写入本地磁盘、不读写系统剪贴板、不发起任何网络请求。</p>
+    </article>
+  </section>
+
+  <!-- 5. Zero-Network MSTO2: Authenticated Sync Protocol -->
   <div id="sync-protocol" class="section-head">
-    <span class="pill">零 App Group · 零完全访问 · 零联网</span>
-    <h2><code>MSTO1:</code> 同步舱零联网协议原理</h2>
-    <p>为守住物理级零联网与零共享容器边界，Mosto键盘刻意不申请 <code>com.apple.security.application-groups</code>，而是通过伴侣应用内同步舱文本框将 32 字节校验令牌直接交给系统键盘扩展读取并瞬间清除。</p>
+    <span class="pill">零 App Group · 零完全访问 · 零联网 · SipHash-2-4 鉴权</span>
+    <h2><code>MSTO2:</code> 本地零联网鉴权同步协议原理</h2>
+    <p>为守住物理级零联网与零共享容器边界，Mosto键盘刻意不申请 <code>com.apple.security.application-groups</code>，而是通过伴侣应用内的合一试打框 <code>MostoTryAndSyncField</code> 将 44 字节密钥鉴权令牌直接交给系统键盘扩展验签读取并瞬间清除，全程零焦点弹跳、绝不吞字。</p>
   </div>
   <section class="card">
-    <div class="token-banner" aria-label="MSTO1 令牌线格式示例">MSTO1:010F01035C03C00000000F4A2C  (固定 32 字节 ASCII = 6 字节前缀 + 26 位大写十六进制)</div>
+    <div class="token-banner" aria-label="MSTO2 令牌线格式示例">MSTO2:020F00038400F00000000F&lt;16位SipHash-2-4密钥鉴权标签&gt;  (固定 44 字节 ASCII = 6 字节前缀 + 38 位大写十六进制)</div>
     <div class="proto-grid">
       <div class="table-wrap">
-        <table aria-label="MSTO1 13 字节二进制载荷结构">
+        <table aria-label="MSTO2 19 字节二进制载荷结构">
           <thead>
             <tr>
               <th>字节偏移</th>
@@ -654,17 +736,17 @@ footer{
             <tr>
               <td><code>[0]</code></td>
               <td>协议版本</td>
-              <td>固定 <code>0x01</code>，向前兼容校验</td>
+              <td>固定 <code>0x02</code>（正式发布版严格拒绝未鉴权 <code>MSTO1:</code> 提权 Pro，非 Pro 常规设置向后兼容）</td>
             </tr>
             <tr>
               <td><code>[1]</code></td>
               <td>状态标志位</td>
-              <td><code>bit0</code> Pro 解锁 · <code>bit1/2</code> 自定义力度/锐度 · <code>bits3..5</code> 材质主题 ID（0–4）</td>
+              <td><code>bit0</code> Pro 解锁 · <code>bit1/2</code> 自定义力度/锐度 · <code>bits3..5</code> 材质主题 ID（0–4）· <code>bit6</code> 震动静音标记（<code>!feedbackEnabled</code>，<code>0</code> 开启 / <code>1</code> 关闭）</td>
             </tr>
             <tr>
               <td><code>[2]</code></td>
-              <td>基础触感档位</td>
-              <td><code>0</code> 轻脆 · <code>1</code> 机械 · <code>2</code> 静谧</td>
+              <td>触感与简繁输出</td>
+              <td><code>bits0..1</code> 基础触感档位（<code>0</code> 清脆 · <code>1</code> 果冻 · <code>2</code> 静谧）· <code>bits2..3</code> 简繁输出 <code>chineseVariant</code>（<code>0</code> 简体 · <code>1</code> 台湾正体 · <code>2</code> 香港标准）</td>
             </tr>
             <tr>
               <td><code>[3..4]</code></td>
@@ -682,19 +764,19 @@ footer{
               <td>大端 <code>UInt32</code> 位掩码，按位开启 4 大离线行业词单</td>
             </tr>
             <tr>
-              <td><code>[11..12]</code></td>
-              <td>完整性校验</td>
-              <td><code>CRC16-CCITT (0x1021, init 0xFFFF)</code> 覆盖 <code>MSTO1:</code> + <code>[0..10]</code></td>
+              <td><code>[11..18]</code></td>
+              <td>防伪鉴权标签</td>
+              <td>64-bit <code>SipHash-2-4</code> 密钥消息认证码（MAC），覆盖 <code>MSTO2:</code> + <code>[0..10]</code>，防伪造与篡改</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div>
-        <h3 style="margin:0 0 10px;font-size:17px">四步零权限本地同步闭环</h3>
+        <h3 style="margin:0 0 10px;font-size:17px">四步零权限合一同步闭环</h3>
         <ol class="steps">
-          <li><strong>工坊本地编码：</strong>在伴侣应用内选定轴体配方、材质键帽与行业词单后，纯本地打包为 32 字节 <code>MSTO1:...</code> 校验串。</li>
-          <li><strong>同步舱文本框传递：</strong>打开伴侣应用内置的「同步舱」输入框并切出 Mosto键盘，不经过任何网络服务器、系统剪贴板或 App Group 容器。</li>
-          <li><strong>键盘扩展瞬时验签：</strong>键盘扩展仅检查光标前末尾 32 字节，校验前缀、版本号与 CRC16 通过后写入键盘自身私有沙盒配置。</li>
+          <li><strong>本机签名编码：</strong>在伴侣应用欢迎页或 Mosto Pro 页选定轴体配方、材质键帽、简繁输出与行业词包后，纯本地生成 44 字节 <code>MSTO2:...</code> SipHash-2-4 鉴权串。</li>
+          <li><strong>合一试打框无感直传：</strong>轻点伴侣应用试打框或「同步键盘」按钮——若当前已是 Mosto键盘，首帧静默同步且光标原地留驻可直接试打（0 弹跳）；若为系统键盘则绝不吞字，顶部胶囊引导轻点地球键切至 Mosto，切入瞬间 1 帧自动完成。</li>
+          <li><strong>键盘扩展瞬时验签：</strong>键盘扩展仅检查光标前末尾 44 字节，恒定时间校验 64-bit SipHash-2-4 标签通过后写入键盘自身私有沙盒配置。</li>
           <li><strong>自动清除与反馈：</strong>写入完成后立即回删令牌文本并触发确认提示，正常聊天与日常输入绝不误触发。</li>
         </ol>
         <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
