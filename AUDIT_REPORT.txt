@@ -2,8 +2,8 @@
  Mosto键盘 (Mosto Works) — Independent Binary Zero-Network Audit
 ==================================================================
 Audited Keyboard Extension : MossOttoKeyboard.app/PlugIns/MossOttoKeyboardExt.appex/MossOttoKeyboardExt
-Keyboard Binary SHA-256    : b8e84215cae195c0c2b829cdab43fa018d327cd1be09c7c4d69bdac549c83c75
-Companion App SHA-256      : 3eb353d81dc7518400360375b29ed2178c3ccf674a84390fdaaefee8e8bddbc0
+Keyboard Binary SHA-256    : a3024435d33c3b755ece358880235e069c2f7864e4f82cfc308991f41701f56d
+Companion App SHA-256      : 7600306db0a524ce1b6c05ae4b3f329b78f28457b5e5867210b2e1392f903f48
 Offline Lexicon SHA-256    : b94a1096346e1f72cdcb4659f29ad21289032d0b9829872f8b50b9a83802c516
 Offline Grammar SHA-256    : 8afe3a20883c5efedf7a778d157cda5b997bd307a794018a6e8d823843ec3713
 Offline English SHA-256    : bc3898270e2f1a1500cc3a398eb4150cf505e38338efb5e37fce60ed84102c97
