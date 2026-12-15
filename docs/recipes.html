@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>磨石工坊 · 轴体调音配方、材质主题与行业词单生态 · Mosto键盘</title>
-<meta name="description" content="磨石工坊 Mosto键盘 v1.1 静态生态页：5 组机械手感参数、Mosto 经典与 4 套 Pro 质感键帽昼夜色板、4 大行业离线词单、连笔离线手写识字与离线草稿说明，以及纯本地免权限同步原理。">
+<title>打字手感、皮肤与常用词包 · Mosto键盘</title>
+<meta name="description" content="试打短句和网址，比较五款皮肤的日间和夜间配色，挑选适合自己的震感与离线词包。">
 <link rel="canonical" href="https://mostoworks.com/keyboard/recipes.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="磨石工坊 · Mosto Works">
-<meta property="og:title" content="磨石工坊 · 轴体调音配方、材质主题与行业词单生态">
-<meta property="og:description" content="5 组机械手感参数表、Mosto 经典与 4 套 Pro 质感键帽昼夜色板、4 大行业离线词单、连笔离线手写与离线草稿、纯本地免权限同步原理。">
+<meta property="og:title" content="打字手感、皮肤与常用词包">
+<meta property="og:description" content="试打短句和网址，比较五款皮肤的日间和夜间配色，挑选适合自己的震感与离线词包。">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)">
@@ -69,7 +69,26 @@
   --shadow:0 12px 32px rgba(0,0,0,.38);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (max-width:1040px){
+  html{scroll-padding-top:108px}
+  .topbar .topbar-inner{padding:10px 18px 0;gap:2px}
+  .topbar nav{
+    order:3;flex:0 0 100%;min-width:0;flex-wrap:nowrap;gap:12px;justify-content:space-between;
+    overflow-x:auto;white-space:nowrap;scrollbar-width:none
+  }
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a[href="privacy.html"],.topbar nav a[href="terms.html"],
+  .topbar nav a[href="notices.html"],.topbar nav a[href="https://mostoworks.com/"]{display:none}
+  .topbar nav a{display:flex;align-items:center;min-height:44px}
+  .topbar nav a[aria-current="page"]{box-shadow:inset 0 -2px var(--ink)}
+  .topbar .theme-pill{min-height:36px;padding:6px 16px}
+}
+@media (max-width:379px){.topbar nav a[href="index.html#features"]{display:none}}
+@media (max-height:480px){
+  header.topbar{position:static}
+  html{scroll-padding-top:12px}
+}
 body{
   margin:0;
   background:var(--bg);
@@ -179,7 +198,13 @@ nav a:hover,nav a[aria-current="page"]{color:var(--ink);text-decoration:none}
 .hero-block{
   padding:14px 0 8px;
 }
-.hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+@media (max-width:600px){
+  .hero-block .anchor-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .anchor-pills .btn{padding:10px 4px;justify-content:center;font-size:14px}
+}
+@media (max-width:359px){
+  .hero-block .anchor-pills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .hero-block h1{
   font-size:clamp(26px,3.8vw,38px);
   line-height:1.2;
@@ -222,33 +247,8 @@ th{
   background:var(--surface-muted);
 }
 tr:last-child td{border-bottom:none}
-.meter{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  min-width:110px;
-}
-.meter-bar{
-  flex:1;
-  height:7px;
-  border-radius:999px;
-  background:var(--surface-muted);
-  border:1px solid var(--line);
-  overflow:hidden;
-}
-.meter-fill{
-  display:block;
-  height:100%;
-  background:var(--accent);
-  border-radius:999px;
-}
-.meter-num{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:12.5px;
-  font-weight:600;
-  min-width:34px;
-  text-align:right;
-}
+#switches + .card td:first-child{white-space:nowrap}
+@media (max-width:420px){th,td{padding:10px 6px}}
 
 /* Material themes grid */
 .theme-grid{
@@ -307,29 +307,6 @@ tr:last-child td{border-bottom:none}
   letter-spacing:.02em;
   box-shadow:0 2px 0 rgba(0,0,0,.22);
 }
-.swatch-row{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.swatch-chip{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:4px 8px;
-  border-radius:8px;
-  background:var(--surface-muted);
-  border:1px solid var(--line);
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:11.5px;
-}
-.swatch-dot{
-  width:12px;
-  height:12px;
-  border-radius:4px;
-  border:1px solid rgba(128,128,128,.35);
-}
-
 /* Domain packs */
 .pack-grid{
   display:grid;
@@ -402,89 +379,53 @@ footer{
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><picture><source srcset="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-mark.svg" alt="磨石工坊 · Mosto Works" width="24" height="24"></picture><span>Mosto键盘</span></a><nav><a href="https://mostoworks.com/" style="font-weight:600;color:var(--ink)">← 磨石工坊</a><a href="index.html">首页</a><a href="recipes.html" aria-current="page">工坊生态</a><a href="index.html#audit">公开审计</a><a href="index.html#support">官方支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">致谢与合规</a><button class="theme-pill" id="kb-theme-btn" type="button">深色</button></nav></div></header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><picture><source srcset="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-mark.svg" alt="磨石工坊 · Mosto Works" width="24" height="24"></picture><span>Mosto键盘</span></a><nav><a href="index.html">首页</a><a href="recipes.html" aria-current="page">使用指南</a><a href="index.html#audit">公开审计</a><a href="index.html#support">官方支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">致谢与合规</a><a href="https://mostoworks.com/" style="font-weight:600;color:var(--ink)">← 磨石工坊</a></nav><button class="theme-pill" id="kb-theme-btn" type="button">深色</button></div></header>
 
 <main class="wrap">
   <section class="hero-block">
-    <div class="hero-badges">
-      <span class="pill">纯静态 · 零后端</span>
-      <span class="pill">磨石工坊 · Mosto Works</span>
-      <span class="pill">不用联网</span>
-    </div>
-    <h1>磨石工坊 · 轴体手感配方、键帽主题与行业词单生态</h1>
-    <p>在欢迎页点一点键帽，试试不同的手感。还可以切换日间和夜间预览，看看哪款配色更适合你。</p>
+    <h1>把键盘调得更顺手</h1>
+    <p>在欢迎页敲几下字母，选好手感和皮肤。想试试真实输入，点「试一试」。</p>
     <div class="anchor-pills">
-      <a class="btn btn-primary" href="#switches">5 组机械手感参数</a>
-      <a class="btn btn-secondary" href="#themes">5 套质感键帽色板</a>
-      <a class="btn btn-secondary" href="#lexicons">4 大行业离线词单</a>
-      <a class="btn btn-secondary" href="#handwriting">连笔离线手写与草稿</a>
+      <a class="btn btn-primary" href="#practice">日常试打</a>
+      <a class="btn btn-secondary" href="#switches">按键手感</a>
+      <a class="btn btn-secondary" href="#themes">键盘皮肤</a>
+      <a class="btn btn-secondary" href="#lexicons">常用词包</a>
+      <a class="btn btn-secondary" href="#handwriting">手写与草稿</a>
       <a class="btn btn-secondary" href="#sync-protocol">应用设置</a>
     </div>
   </section>
 
+  <div id="practice" class="section-head">
+    <h2>试试连续填几栏</h2>
+    <p>在「试一试」里输入「周六 10:30 见」，再换到邮箱或网址。试打页不会打开网页或发起搜索，关闭后会清空试打框。</p>
+  </div>
+  <section class="pack-grid" aria-label="日常试打">
+    <article class="card pack-card">
+      <h3>邮箱和网址</h3>
+      <p>用英文键盘填邮箱，空格左边就是 @。换到网址，同一个位置变成 /。长按句点，可以直接选 .com 或 .cn。</p>
+    </article>
+    <article class="card pack-card">
+      <h3>回到短句</h3>
+      <p>刚才用中文发消息，填完邮箱切回来，仍然可以打中文。平时用英文也一样。</p>
+    </article>
+  </section>
+
   <!-- 1. 5 Master Tactile Switch Recipes -->
   <div id="switches" class="section-head">
-    <span class="pill">原生震动马达精细调校 · 无额外音频占用</span>
-    <h2>5 组客制机械轴体参数表</h2>
-    <p>与免费「清脆 / 果冻 / 静谧」三档原生震感独立共存、互不覆盖；配合清爽自然的系统按键音与原生触感波形调校。在伴侣应用欢迎页或 Mosto Pro 预览页可直接点击键帽试敲 5 种机械手感，并在唤起键盘后自动同步生效（亦可在键盘设置面板直接切换）。</p>
+    <h2>喜欢清脆一点，还是轻柔一点？</h2>
+    <p>免费可以选清脆、果冻、静谧三种震感。Mosto Pro 还有五种机械手感，可以在欢迎页先试敲。</p>
   </div>
   <section class="card">
-    <div class="table-wrap">
-      <table aria-label="5 组客制机械轴体 Taptic Engine 调音参数表">
-        <thead>
-          <tr>
-            <th>轴体配方</th>
-            <th>预设 ID</th>
-            <th>基准档位</th>
-            <th>力度 Intensity</th>
-            <th>锐度 Sharpness</th>
-            <th>手感特征与适用场景</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>段落青轴</strong></td>
-            <td><code>clicky-blue</code></td>
-            <td>清脆（#0）</td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:94%"></span></div><span class="meter-num">94%</span></div></td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:96%"></span></div><span class="meter-num">96%</span></div></td>
-            <td>清脆二段确认 · 适合高速节奏盲打</td>
-          </tr>
-          <tr>
-            <td><strong>线性红轴</strong></td>
-            <td><code>linear-red</code></td>
-            <td>清脆（#0）</td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:78%"></span></div><span class="meter-num">78%</span></div></td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:64%"></span></div><span class="meter-num">64%</span></div></td>
-            <td>轻快顺滑直上直下 · 长时间输入不累手</td>
-          </tr>
-          <tr>
-            <td><strong>微段茶轴</strong></td>
-            <td><code>tactile-brown</code></td>
-            <td>清脆（#0）</td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:84%"></span></div><span class="meter-num">84%</span></div></td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:76%"></span></div><span class="meter-num">76%</span></div></td>
-            <td>均衡微段落回馈 · 办公聊天百搭手感</td>
-          </tr>
-          <tr>
-            <td><strong>静电容 45g</strong></td>
-            <td><code>topre-45g</code></td>
-            <td>静谧（#2）</td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:86%"></span></div><span class="meter-num">86%</span></div></td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:12%"></span></div><span class="meter-num">12%</span></div></td>
-            <td>柔和胶碗回弹 · 深夜静谧不扰人</td>
-          </tr>
-          <tr>
-            <td><strong>客制麻将轴</strong></td>
-            <td><code>thocky-pom</code></td>
-            <td>静谧（#2）</td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:90%"></span></div><span class="meter-num">90%</span></div></td>
-            <td><div class="meter"><div class="meter-bar"><span class="meter-fill" style="width:24%"></span></div><span class="meter-num">24%</span></div></td>
-            <td>厚实低频触底 · 饱满麻将轴颗粒感</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <table aria-label="五种机械手感">
+      <thead><tr><th>手感</th><th>按下去的感觉</th></tr></thead>
+      <tbody>
+        <tr><td>段落青轴</td><td>干脆，有明显的两段反馈。</td></tr>
+        <tr><td>线性红轴</td><td>轻快顺滑，适合连续打字。</td></tr>
+        <tr><td>微段茶轴</td><td>带一点停顿，力度适中。</td></tr>
+        <tr><td>静电容 45g</td><td>回弹轻柔，震感圆润。</td></tr>
+        <tr><td>客制麻将轴</td><td>按下去厚实，触底感更强。</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <!-- 2. Mosto Classic + 4 Pro Material Keycap Palettes -->
@@ -495,7 +436,7 @@ footer{
   <section class="theme-grid" aria-label="5 套质感键帽昼夜色板">
     <article class="card theme-card">
       <div class="theme-head">
-        <h3>0. Mosto 经典（免费自带）</h3>
+        <h3>Mosto 经典（免费自带）</h3>
         <span class="theme-code">MOSTO CLASSIC</span>
       </div>
       <div class="stage-pair">
@@ -515,18 +456,11 @@ footer{
         </div>
       </div>
       <p style="margin:0;color:var(--sub);font-size:14px">白天是奶白与浅紫，夜晚换上深紫，留一颗暖金色的确认键。</p>
-      <div class="swatch-row">
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#F5F1F7"></span>昼陶 #F5F1F7</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#DBD4EC"></span>昼紫 #DBD4EC</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#E7B54D"></span>昼金 #E7B54D</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#3D3654"></span>夜曜 #3D3654</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#2C263E"></span>夜紫 #2C263E</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#E0AB45"></span>夜金 #E0AB45</span>
-      </div>
+
     </article>
     <article class="card theme-card">
       <div class="theme-head">
-        <h3>1. 哑光黑曜</h3>
+        <h3>哑光黑曜</h3>
         <span class="theme-code">MATTE OBSIDIAN</span>
       </div>
       <div class="stage-pair">
@@ -546,19 +480,12 @@ footer{
         </div>
       </div>
       <p style="margin:0;color:var(--sub);font-size:14px">白天和夜晚都用炭黑键帽，配一颗香槟金色的确认键。</p>
-      <div class="swatch-row">
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#101012"></span>昼底 #101012</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#2B2B2D"></span>昼帽 #2B2B2D</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#EAD1A1"></span>昼金 #EAD1A1</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#09090B"></span>夜底 #09090B</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#232325"></span>夜帽 #232325</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#DFC18C"></span>夜金 #DFC18C</span>
-      </div>
+
     </article>
 
     <article class="card theme-card">
       <div class="theme-head">
-        <h3>2. 阳极钛灰</h3>
+        <h3>阳极钛灰</h3>
         <span class="theme-code">ANODIZED TITANIUM</span>
       </div>
       <div class="stage-pair">
@@ -578,19 +505,12 @@ footer{
         </div>
       </div>
       <p style="margin:0;color:var(--sub);font-size:14px">冷调蓝灰配暖橙，夜间的灰色更深。</p>
-      <div class="swatch-row">
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#27313D"></span>昼底 #27313D</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#4B5868"></span>昼钛 #4B5868</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#F6B18C"></span>昼橙 #F6B18C</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#18222F"></span>夜底 #18222F</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#3E4E60"></span>夜钛 #3E4E60</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#F3A781"></span>夜橙 #F3A781</span>
-      </div>
+
     </article>
 
     <article class="card theme-card">
       <div class="theme-head">
-        <h3>3. 复古奶白</h3>
+        <h3>复古奶白</h3>
         <span class="theme-code">RETRO CREAM</span>
       </div>
       <div class="stage-pair">
@@ -610,19 +530,12 @@ footer{
         </div>
       </div>
       <p style="margin:0;color:var(--sub);font-size:14px">奶油白配酒红，入夜换上胡桃棕。</p>
-      <div class="swatch-row">
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#EDE1CB"></span>昼底 #EDE1CB</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#FBF2DE"></span>昼奶 #FBF2DE</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#983F44"></span>昼红 #983F44</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#231E19"></span>夜底 #231E19</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#544637"></span>夜棕 #544637</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#AD4C50"></span>夜红 #AD4C50</span>
-      </div>
+
     </article>
 
     <article class="card theme-card">
       <div class="theme-head">
-        <h3>4. 汝窑青瓷</h3>
+        <h3>汝窑青瓷</h3>
         <span class="theme-code">RU CELADON</span>
       </div>
       <div class="stage-pair">
@@ -642,26 +555,17 @@ footer{
         </div>
       </div>
       <p style="margin:0;color:var(--sub);font-size:14px">白天是浅青瓷，夜间是沉静的湖绿。</p>
-      <div class="swatch-row">
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#C2DBD4"></span>昼底 #C2DBD4</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#D8EDE7"></span>昼瓷 #D8EDE7</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#216661"></span>昼翠 #216661</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#0E2526"></span>夜底 #0E2526</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#254E50"></span>夜瓷 #254E50</span>
-        <span class="swatch-chip"><span class="swatch-dot" style="background:#95D9C9"></span>夜翠 #95D9C9</span>
-      </div>
+
     </article>
   </section>
 
   <!-- 3. 4 Curated Offline Industry Lexicons -->
   <div id="lexicons" class="section-head">
-    <span class="pill">零磁盘 I/O · 内存只读词单</span>
-    <h2>4 大行业离线词单说明</h2>
-    <p>每套行业词单均精选 50 条高频 2–6 字专业短语并自带标准拼音与权重，直接常驻只读内存段，按位掩码（<code>bitMask</code>）即时开关，绝不联网拉取。</p>
+    <h2>让常用词更容易打出来</h2>
+    <p>在欢迎页打开「常用词包」，选自己常用的领域。四组词包都包含在 Mosto Pro 中，选好后离线就能用。</p>
   </div>
-  <section class="pack-grid" aria-label="4 大行业离线词单说明">
+  <section class="pack-grid" aria-label="常用词包">
     <article class="card pack-card">
-      <span class="pill">ai-dev · bit 0 · 50 词条</span>
       <h3>AI 与软件研发</h3>
       <p>大模型推理、架构工程与敏捷协作常用术语，免去长专业词逐字拼凑。</p>
       <div class="word-tags">
@@ -677,7 +581,6 @@ footer{
     </article>
 
     <article class="card pack-card">
-      <span class="pill">cross-border · bit 1 · 50 词条</span>
       <h3>跨境电商与外贸</h3>
       <p>选品清关、海外仓履约与供应链核算词单，覆盖日常出海运营全链路。</p>
       <div class="word-tags">
@@ -693,7 +596,6 @@ footer{
     </article>
 
     <article class="card pack-card">
-      <span class="pill">med-academic · bit 2 · 50 词条</span>
       <h3>医疗健康与学术</h3>
       <p>常见体检指标、临床科室与论文写作短语，减少医学与统计名词误选。</p>
       <div class="word-tags">
@@ -709,7 +611,6 @@ footer{
     </article>
 
     <article class="card pack-card">
-      <span class="pill">gba-life · bit 3 · 50 词条</span>
       <h3>粤港澳生活日常</h3>
       <p>口岸通关、湾区通勤与广式饮食高频词，贴合大湾区双城日常交流。</p>
       <div class="word-tags">
@@ -727,20 +628,21 @@ footer{
 
   <!-- 4. Pure Offline Handwriting & Session-Only Scratchpad -->
   <div id="handwriting" class="section-head">
-    <span class="pill">免费内置 · 零磁盘零剪贴板</span>
-    <h2>纯离线手写识字与离线草稿</h2>
-    <p>顶栏右侧常驻带防误触保护的静谧画笔入口，无需开启「允许完全访问」即可在键盘内随时书写生僻字或绘制临时草稿；密码等安全输入框会自动隐藏该入口。</p>
+    <h2>不会读的字，直接写</h2>
+    <p>点键盘上方的画笔，离线就能用，不必开启「允许完全访问」。</p>
   </div>
-  <section class="pack-grid" aria-label="纯离线手写识字与离线草稿说明">
+  <section class="pack-grid" aria-label="手写与草稿">
     <article class="card pack-card">
-      <span class="pill">strokes.bin · 10,315 笔画模板 · APL §2(b)</span>
-      <h3>纯离线手写识字（带声调注音）</h3>
-      <p>内置 <code>strokes.bin</code> 离线只读笔画模板库（由 AnimCJK <code>graphicsZhHans.txt</code> 与 Make Me a Hanzi <code>graphics.txt</code> 在 Arphic Public License 下构建，零 GPL/LGPL 污染，构建脚本与二进制产物全量公开于审计仓库）。支持倒笔顺、连笔与生僻字识别，候选自带声调拼音注音，选字后自动清画布并无缝续接语境联想。</p>
+      <h3>手写识字</h3>
+      <p>照着字形写，连笔也可以。候选字旁边有带声调的拼音，选中后就能接着写下一个字。</p>
+      <details>
+        <summary>笔画资料与许可</summary>
+        <p>笔画模板来自 AnimCJK 的 graphicsZhHans.txt 和 Make Me a Hanzi 的 graphics.txt，采用 Arphic Public License。可在<a href="https://github.com/mjuvdeysii/mosto-keyboard-audit">公开审计库</a>查看来源和许可。</p>
+      </details>
     </article>
     <article class="card pack-card">
-      <span class="pill">会话级纯内存 · 切出即清</span>
-      <h3>离线草稿（三色墨水 · 零落盘）</h3>
-      <p>手写面板同屏一键切换「离线草稿」，提供三色墨水与细/粗笔尖快速记事涂鸦。所有笔迹与草稿数据仅留存于当前输入会话内存，切出面板、切换应用或关闭键盘后立即释放清零——不写入本地磁盘、不读写系统剪贴板、不发起任何网络请求。</p>
+      <h3>离线草稿</h3>
+      <p>临时算个数，或随手画张图。有三种颜色和两种笔尖粗细可选。离开手写面板，草稿就会清空。</p>
     </article>
   </section>
 
@@ -813,7 +715,7 @@ footer{
     </details>
   </section>
 
-  <footer><div class="footer-brand"><a href="https://mostoworks.com/" aria-label="磨石工坊 · Mosto Works" style="text-decoration:none"><picture><source srcset="brand/mosto-works-lockup-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-lockup.svg" alt="磨石工坊 · Mosto Works" height="22"></picture></a><span>Mosto键盘 · 纯离线零追踪 · © 2026 磨石工坊 · Mosto Works</span></div><div class="footer-links"><a href="https://mostoworks.com/">磨石工坊总站</a><a href="index.html">首页</a><a href="recipes.html">工坊生态</a><a href="https://github.com/mjuvdeysii/mosto-keyboard-audit" target="_blank" rel="noopener noreferrer">公开安全审计</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">第三方致谢与合规声明</a><a href="index.html#support">官方支持</a></div></footer>
+  <footer><div class="footer-brand"><a href="https://mostoworks.com/" aria-label="磨石工坊 · Mosto Works" style="text-decoration:none"><picture><source srcset="brand/mosto-works-lockup-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-lockup.svg" alt="磨石工坊 · Mosto Works" height="22"></picture></a><span>Mosto键盘 · 纯离线零追踪 · © 2026 磨石工坊 · Mosto Works</span></div><div class="footer-links"><a href="https://mostoworks.com/">磨石工坊总站</a><a href="index.html">首页</a><a href="recipes.html">使用指南</a><a href="https://github.com/mjuvdeysii/mosto-keyboard-audit" target="_blank" rel="noopener noreferrer">公开安全审计</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">第三方致谢与合规声明</a><a href="index.html#support">官方支持</a></div></footer>
 </main>
 <script>
 (function(){
