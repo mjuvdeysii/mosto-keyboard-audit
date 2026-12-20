@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mosto键盘 · 纯离线 iPhone 全拼九宫格双拼输入法</title>
-<meta name="description" content="Mosto键盘是磨石工坊 · Mosto Works 专为 iPhone 打造的 100% 纯离线中英文输入法：支持全拼、原生小写九宫格、双拼、滑行与潦草连笔离线手写，免费自带原版 Mosto 经典主题，绝不联网、不读剪贴板，核心打字全免费。">
+<title>Mosto键盘 · 纯离线全拼九宫格精准中文输入法</title>
+<meta name="description" content="Mosto键盘是磨石工坊 · Mosto Works 出品的纯离线 iOS 中英文输入法，支持全拼、单手九宫格与可选双拼方案，内置 3.04 万字全量汉字字库与 35.7 万+ 全成语精校词典，零联网、零读剪贴板。">
 <link rel="canonical" href="https://mostoworks.com/keyboard/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="磨石工坊 · Mosto Works">
-<meta property="og:title" content="Mosto键盘 · 纯离线 iPhone 全拼九宫格双拼输入法">
-<meta property="og:description" content="磨石工坊 · Mosto Works 专为 iPhone 打造的纯离线中英文输入法：全拼、原生小写九宫格、双拼、滑行与连笔离线手写，零联网、不读剪贴板，不开完全访问照常完整打字。">
+<meta property="og:title" content="Mosto键盘 · 纯离线全拼九宫格精准中文输入法">
+<meta property="og:description" content="磨石工坊 · Mosto Works 出品的纯离线 iOS 中文输入法：全拼、单手九宫格、触点纠错、候选下拉与以词定字，不开完全访问照常完整打字。">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)">
@@ -69,26 +69,7 @@
   --shadow:0 12px 32px rgba(0,0,0,.38);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-@media (max-width:1040px){
-  html{scroll-padding-top:108px}
-  .topbar .topbar-inner{padding:10px 18px 0;gap:2px}
-  .topbar nav{
-    order:3;flex:0 0 100%;min-width:0;flex-wrap:nowrap;gap:12px;justify-content:space-between;
-    overflow-x:auto;white-space:nowrap;scrollbar-width:none
-  }
-  .topbar nav::-webkit-scrollbar{display:none}
-  .topbar nav a[href="privacy.html"],.topbar nav a[href="terms.html"],
-  .topbar nav a[href="notices.html"],.topbar nav a[href="https://mostoworks.com/"]{display:none}
-  .topbar nav a{display:flex;align-items:center;min-height:44px}
-  .topbar nav a[aria-current="page"]{box-shadow:inset 0 -2px var(--ink)}
-  .topbar .theme-pill{min-height:36px;padding:6px 16px}
-}
-@media (max-width:379px){.topbar nav a[href="index.html#features"]{display:none}}
-@media (max-height:480px){
-  header.topbar{position:static}
-  html{scroll-padding-top:12px}
-}
+html{scroll-behavior:smooth}
 body{
   margin:0;
   background:var(--bg);
@@ -290,43 +271,6 @@ footer{
   margin-top:28px;
   display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
 }
-.audit-card{
-  margin-top:20px;
-  display:grid;
-  grid-template-columns:1.15fr .85fr;
-  gap:22px;
-  align-items:start;
-}
-@media (max-width:820px){.audit-card{grid-template-columns:1fr}}
-.audit-cmd{
-  margin:12px 0;
-  padding:12px 14px;
-  border-radius:12px;
-  background:var(--surface-muted);
-  border:1px solid var(--line);
-  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
-  font-size:13px;
-  line-height:1.6;
-  overflow-x:auto;
-  color:var(--ink);
-}
-.audit-checks{
-  list-style:none;
-  margin:0;
-  padding:0;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.audit-checks li{
-  padding:11px 13px;
-  border-radius:12px;
-  background:var(--surface-muted);
-  border:1px solid var(--line);
-  font-size:13.5px;
-  color:var(--sub);
-}
-.audit-checks strong{color:var(--ink);display:block;margin-bottom:2px}
 .support-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
 @media (max-width:780px){.support-grid{grid-template-columns:1fr}}
 .steps{margin:0;padding-left:20px}
@@ -344,26 +288,26 @@ details p{margin:8px 0 0;color:var(--sub);font-size:14.5px}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><picture><source srcset="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-mark.svg" alt="磨石工坊 · Mosto Works" width="24" height="24"></picture><span>Mosto键盘</span></a><nav><a href="index.html" aria-current="page">首页</a><a href="index.html#features">核心能力</a><a href="recipes.html">使用指南</a><a href="index.html#audit">公开审计</a><a href="index.html#support">官方支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">致谢与合规</a><a href="https://mostoworks.com/" style="font-weight:600;color:var(--ink)">← 磨石工坊</a></nav><button class="theme-pill" id="kb-theme-btn" type="button">深色</button></div></header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><picture><source srcset="brand/mosto-works-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-mark.svg" alt="磨石工坊 · Mosto Works" width="24" height="24"></picture><span>Mosto键盘</span></a><nav><a href="https://mostoworks.com/" style="font-weight:600;color:var(--ink)">← 磨石工坊</a><a href="index.html" aria-current="page">首页</a><a href="index.html#features">核心能力</a><a href="index.html#support">官方支持</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">致谢与合规</a><button class="theme-pill" id="kb-theme-btn" type="button">深色</button></nav></div></header>
 <main class="wrap">
   <section class="hero" id="demo">
     <div>
       <div class="hero-badges">
-        <span class="pill">iPhone 100% 纯离线中英文输入法</span>
-        <span class="pill">全拼 · 九宫格 · 双拼 · 滑行 · 离线手写 · 免完全访问</span>
+        <span class="pill">iOS 纯离线中英文输入法</span>
+        <span class="pill">全拼 · 九宫格 · 可选双拼方案 · 免完全访问</span>
       </div>
-      <h1>顺手就准，彻底离线</h1>
-      <p>Mosto键盘由「磨石工坊 · Mosto Works」专为 iPhone 打造，是一款 100% 纯本机离线的中文与英文输入法。全拼、原生小写九宫格、双拼、顺滑轨迹滑行与连笔离线手写一装全齐，打快按偏稳稳出对字、免费自带原版「Mosto 经典」紫金键帽；绝不联网、不读剪贴板、无广告，全部核心打字功能永久免费。</p>
+      <h1>熟悉的中文输入，离线也能用</h1>
+      <p>用全拼、九宫格或双拼回消息，在字母间滑行打字。碰到不认识的字，写下来就能查看读音。常用回复可以存成短语，打几个字母就能找到。</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#support">三步启用指引与支持</a>
-        <a class="btn btn-secondary" href="#audit">公开安全审计</a>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6827546704" rel="noopener noreferrer">在 App Store 查看 Mosto键盘</a>
+        <a class="btn btn-secondary" href="#support">启用与支持</a>
         <a class="btn btn-secondary" href="#features">查看核心能力</a>
         <a class="btn btn-secondary" href="privacy.html">隐私承诺</a>
       </div>
-      <div class="spec-strip" aria-label="核心特性一览">
-        <div class="spec-cell"><div class="spec-val">毫秒响应</div><div class="spec-lbl">偏键纠错 · 语境联想</div></div>
-        <div class="spec-cell"><div class="spec-val">100% 免费</div><div class="spec-lbl">核心打字无广告无订阅</div></div>
-        <div class="spec-cell"><div class="spec-val">0 KB</div><div class="spec-lbl">零联网 · 不读剪贴板</div></div>
+      <div class="spec-strip" aria-label="离线引擎规格">
+        <div class="spec-cell"><div class="spec-val">3.04 万字</div><div class="spec-lbl">全量汉字字库</div></div>
+        <div class="spec-cell"><div class="spec-val">35.7 万+</div><div class="spec-lbl">全成语精校词典</div></div>
+        <div class="spec-cell"><div class="spec-val">0 KB</div><div class="spec-lbl">云端联网上传</div></div>
       </div>
     </div>
     <div class="hero-stage" aria-label="Mosto键盘触点纠错在线演示">
@@ -397,94 +341,47 @@ details p{margin:8px 0 0;color:var(--sub);font-size:14.5px}
       </div>
       <div style="font-size:12px;color:var(--sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
         <span>实心键：实际落点 · 描边键：自动扶正目标</span>
-        <span>免费使用 Mosto 经典，另有四款 Pro 皮肤可试</span>
+        <span>原生简洁皮肤 / Mosto 双材质一键切换</span>
       </div>
     </div>
   </section>
 
   <div id="features" class="section-head">
-    <span class="pill">六大核心体验</span>
-    <h2>把每天的每一次打字，做得安静又跟手</h2>
-    <p>没有云端窥探、没有广告打扰，把全部专注都留在本机输入速度、准度与手感上。</p>
+    <span class="pill">六大核心能力</span>
+    <h2>用你习惯的方式打字</h2>
+    <p>无需注册，没有广告。</p>
   </div>
   <section class="bento">
     <article class="card">
-      <div class="icon-box">准</div>
-      <h3>全拼、双拼与顺滑滑行</h3>
-      <p>开箱即用标准 26 键全拼、小鹤 / 自然码 / 微软双拼与顺滑轨迹滑行；打快按偏、多按与相邻换位自然扶正，高频简拼（如 kym、hjl、zdl）与中英混输一步到位。</p>
+      <div class="icon-box">全</div>
+      <h3>全拼全键盘与中英混输</h3>
+      <p>日常聊天可以连打整句，也能输入简拼。夹几个英文单词时，无需来回切换。</p>
     </article>
     <article class="card">
       <div class="icon-box">九</div>
       <h3>原生小写九宫格与单手模式</h3>
-      <p>五列通顶原生小写九键，左侧顶部固定已选音节（点 × 随时退回）、底部常驻快捷「，」「。」，数字与设置原位往返；支持 84% 单手左右贴边。</p>
+      <p>九宫格按键更宽，左侧可以选音节。单手打字时，可让键盘靠左或靠右。</p>
     </article>
     <article class="card">
-      <div class="icon-box">联</div>
-      <h3>懂语境的本机联想</h3>
-      <p>内置全量规范汉字、海量现代词库与三万余条成语；逗号后顺手接关联词，数字后出时间量词，记住自创人名与繁体连点，合适语境自动递上「？」「！」与表情。</p>
+      <div class="icon-box">筛</div>
+      <h3>候选下拉、单字网格与以词定字</h3>
+      <p>轻下滑展开完整候选，支持按音节前缀快速筛选、等宽 7 列单字网格与长按多字词组「以词定字」，分步选词可随时撤回上段。</p>
     </article>
     <article class="card">
-      <div class="icon-box">巧</div>
-      <h3>藏在日常里的顺手细节</h3>
-      <p>26 键中文拼写时左下角 Shift 原地变为「分词」键（边打边分如 xi'an → 西安），右侧退格防误触更稳；顶栏一键切纯离线「手写识字 / 离线草稿」双模式（生僻字带声调注音、草稿仅本会话内存留存）；长按「中/英」快切简/台繁/港繁，长按退格加速快删并支持 ↩ 整段找回。</p>
-    </article>
-    <article class="card">
-      <div class="icon-box">感</div>
-      <h3>看看五款皮肤的日间和夜间配色</h3>
-      <p>免费内置原版「Mosto 经典」皮肤（昼：温润奶陶白 × 淡薰衣草 × 磨砂暖金 / 夜：曜紫夜墨 × 暖金点睛；另支持一键切「简洁模式」）与「清脆 / 果冻 / 静谧」三档震感；可选一次性买断 Mosto Pro 解锁哑光黑曜、阳极钛灰、复古奶白、汝窑青瓷 4 款质感皮肤、5 种机械手感与 4 组行业词包。</p>
+      <div class="icon-box">纠</div>
+      <h3>打错了，看看候选栏</h3>
+      <p>按到旁边的字母、漏打一键或颠倒了顺序，键盘会根据按键位置和上下文提供纠错候选。</p>
     </article>
     <article class="card">
       <div class="icon-box">隐</div>
-      <h3>彻底离线 · 免完全访问</h3>
-      <p>键盘扩展零联网、零读取剪贴板、零账号与统计 SDK。「允许完全访问」仅用于启用系统按键震动与按键音，保持关闭照常完整打字，伴侣应用内可实时自验 5 项安全指标。</p>
+      <h3>不开「完全访问」照常完整打字</h3>
+      <p>拼音、联想和手写都在本机处理。按键震感和声音需要开启「允许完全访问」，可以按需选择。</p>
     </article>
-  </section>
-
-  <div id="audit" class="section-head">
-    <span class="pill">零联网可自验 · 公开安全审计</span>
-    <h2>不靠口头承诺，Mach-O 二进制开源脚本可自验</h2>
-    <p>我们将随包提交的隐私清单、第三方开源数据许可与独立二进制核验脚本托管于公开审计仓库，任何用户与安全研究员都可在 macOS 终端直接验证 App Store / TestFlight 安装包。</p>
-  </div>
-  <section class="card audit-card" aria-label="公开安全审计与零联网 Mach-O 自验说明">
-    <div>
-      <span class="pill" style="margin-bottom:10px">MIT 许可独立核验脚本 · verify_mosto_ipa.sh</span>
-      <h3 style="margin:2px 0 8px;font-size:20px">三步终端自验零联网边界</h3>
-      <ol class="steps">
-        <li>打开公开安全审计仓库 <a href="https://github.com/mjuvdeysii/mosto-keyboard-audit" target="_blank" rel="noopener noreferrer">github.com/mjuvdeysii/mosto-keyboard-audit</a>，获取 <code>verify_mosto_ipa.sh</code> 与最新 <code>AUDIT_REPORT.txt</code>；</li>
-        <li>在装有 Xcode Command Line Tools 的 Mac 上，对下载的 <code>.ipa</code> 或 <code>.app</code> 运行一键自验命令；</li>
-        <li>逐项检查 <code>otool -L</code>、<code>nm -u</code> 与 <code>codesign --entitlements</code> 输出全绿，确认物理级零联网与零共享容器。</li>
-      </ol>
-      <div class="audit-cmd" aria-label="Mach-O 自验终端命令">bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa</div>
-      <div class="hero-cta" style="margin-top:14px">
-        <a class="btn btn-primary" href="https://github.com/mjuvdeysii/mosto-keyboard-audit" target="_blank" rel="noopener noreferrer">访问 GitHub 公开审计仓库</a>
-        <a class="btn btn-secondary" href="privacy.html">查看完整隐私政策</a>
-      </div>
-    </div>
-    <ul class="audit-checks">
-      <li>
-        <strong>1. 动态库零联网框架（otool -L）</strong>
-        键盘扩展 <code>MossOttoKeyboardExt.appex</code> 不链接 <code>CFNetwork</code>、<code>Network.framework</code>、<code>WebKit</code>、<code>SafariServices</code>、<code>AdSupport</code> 或 <code>AppTrackingTransparency</code>。
-      </li>
-      <li>
-        <strong>2. 符号表零 Socket / 剪贴板（nm -u）</strong>
-        未定义外部符号表零 <code>NSURLSession</code>、<code>nw_connection</code>、<code>CFSocket</code>、<code>_socket</code>、<code>_connect</code> 与 <code>UIPasteboard</code>。
-      </li>
-      <li>
-        <strong>3. 零 App Group 沙盒隔离（codesign）</strong>
-        未申请 <code>com.apple.security.network.client</code> 或 <code>com.apple.security.application-groups</code>，输入词频仅留存在键盘扩展独立私有沙盒内。
-      </li>
-    </ul>
-  </section>
-
-  <section class="card sister-banner" aria-label="使用指南">
-    <div style="max-width:58ch">
-      <h3 style="margin:4px 0 6px;font-size:20px">试试填邮箱和网址</h3>
-      <p style="margin:0;color:var(--sub);font-size:14.5px">在欢迎页点「试一试」。填邮箱时，空格左边是 @。换到网址，同一个位置就变成了 /。</p>
-    </div>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="recipes.html">查看使用指南</a>
-      <a class="btn btn-secondary" href="recipes.html#themes">比较五款皮肤</a>
-    </div>
+    <article class="card">
+      <div class="icon-box">简</div>
+      <h3>经典暖瓷与简洁外观</h3>
+      <p>经典与简洁外观可直接使用。长按键盘空闲时的齿轮，切换日光与夜灯。还可以预览雨过天青、春茗松烟、暖杏羊绒和晴岚桃夭，应用这些皮肤需解锁 Mosto Pro。</p>
+    </article>
   </section>
 
   <section class="card sister-banner">
@@ -525,25 +422,21 @@ details p{margin:8px 0 0;color:var(--sub);font-size:14.5px}
         <p>可以。全拼、九宫格、可选双拼、触点纠错、候选网格与表情/颜文字面板均 100% 本地运行，无需“允许完全访问”。该系统开关仅用于开启按键震动与系统声效。</p>
       </details>
       <details>
-        <summary>全拼、九宫格和双拼，哪种更顺手？</summary>
-        <p>在欢迎页点「输入方式」，跟着亮起的按键打出「明天」。想单手打字，可以试试九宫格。想少按几下，可以试试双拼。选好后点下方的「使用」按钮，皮肤和震感会保留。</p>
+        <summary>如何在全拼、九宫格、可选双拼与皮肤之间切换？</summary>
+        <p>在 Mosto键盘中轻点顶栏右侧齿轮打开设置面板，即可切换全拼 / 双拼、26 键 / 九宫格、单手模式、纯字母 ABC、简洁模式与五款键盘皮肤。</p>
       </details>
       <details>
-        <summary>打字时也能换输入方式吗？</summary>
-        <p>可以。点键盘上的齿轮，就能在九宫格、全拼和双拼之间切换。要换简繁体，长按「中/英」键。</p>
-      </details>
-      <details>
-        <summary>如何使用 26 键「分词」、离线手写生僻字与「以词定字」？</summary>
-        <p>26 键中文拼写时，左下角 Shift 键自动变为「分词」键可边打边插入「'」（如 xi'an -> 西安），也可轻点拼音条回改分词；顶栏右侧画笔图标可随时进入纯离线「手写识字 / 离线草稿」双模式（带声调注音、支持倒笔顺与连笔）；向下轻拉候选栏可按音节、部首与笔画速筛生僻字，长按任意多字词组即可唤出「以词定字」。</p>
+        <summary>如何使用下拉单字网格与长按「以词定字」？</summary>
+        <p>组字时向下轻拉候选栏或轻点右侧箭头展开完整列表，顶部可按音节前缀快速筛选，底部可切换等宽单字网格；长按任意多字词组即可唤出「以词定字」条直接选取单字。</p>
       </details>
       <details>
         <summary>如何清除我学过的词和触点习惯？</summary>
-        <p>在系统键盘内点击右上角设置按钮，滑至底部点「清空词频」，再点「再点清空」即可立即清空已学词频与触点习惯；卸载应用后所有本地记录也会随系统容器彻底删除。</p>
+        <p>在键盘内打开设置面板，轻点底部「重置词库」即可立即清空已学习的自造词与触点习惯；卸载应用后所有本地记录也会随系统容器彻底删除。</p>
       </details>
     </div>
   </section>
 
-  <footer><div class="footer-brand"><a href="https://mostoworks.com/" aria-label="磨石工坊 · Mosto Works" style="text-decoration:none"><picture><source srcset="brand/mosto-works-lockup-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-lockup.svg" alt="磨石工坊 · Mosto Works" height="22"></picture></a><span>Mosto键盘 · 纯离线零追踪 · © 2026 磨石工坊 · Mosto Works</span></div><div class="footer-links"><a href="https://mostoworks.com/">磨石工坊总站</a><a href="https://mostoworks.com/mossotto.html">摸索台灯</a><a href="recipes.html">使用指南</a><a href="https://github.com/mjuvdeysii/mosto-keyboard-audit" target="_blank" rel="noopener noreferrer">公开安全审计</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">第三方致谢与合规声明</a><a href="index.html#support">官方支持</a></div></footer>
+  <footer><div class="footer-brand"><a href="https://mostoworks.com/" aria-label="磨石工坊 · Mosto Works" style="text-decoration:none"><picture><source srcset="brand/mosto-works-lockup-dark.svg" media="(prefers-color-scheme: dark)"><img src="brand/mosto-works-lockup.svg" alt="磨石工坊 · Mosto Works" height="22"></picture></a><span>Mosto键盘 · 纯离线零追踪 · © 2026 磨石工坊 · Mosto Works</span></div><div class="footer-links"><a href="https://mostoworks.com/">磨石工坊总站</a><a href="https://mostoworks.com/mossotto.html">摸索台灯</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="notices.html">第三方致谢与合规声明</a><a href="index.html#support">官方支持</a></div></footer>
 </main>
 <script>
 (function(){

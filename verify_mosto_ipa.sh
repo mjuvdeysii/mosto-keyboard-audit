@@ -77,6 +77,9 @@ fi
 if [[ -f "$APPEX_DIR/strokes.bin" ]]; then
   echo "Offline Strokes SHA-256    : $(shasum -a 256 "$APPEX_DIR/strokes.bin" | awk '{print $1}')"
 fi
+if [[ -f "$APPEX_DIR/variants.bin" ]]; then
+  echo "Offline Variants SHA-256   : $(shasum -a 256 "$APPEX_DIR/variants.bin" | awk '{print $1}')"
+fi
 echo "------------------------------------------------------------------"
 
 # 1. Keyboard Extension Linked Frameworks (otool -L)
