@@ -28,7 +28,7 @@ Mosto键盘是一款 **100% 本机离线运行** 的 iOS 中英文输入法（�
 bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa
 ```
 
-脚本将输出二进制文件与全部离线只读资源（`lexicon.bin`、`grammar.gram`、`english.bin`、`strokes.bin`）的 `SHA-256` 摘要（其中 `strokes.bin` 可与本仓库 [`Resources/strokes.bin`](./Resources/strokes.bin) 逐字节比对），并逐项检验动态库依赖、未定义外部符号表、签名权限（Entitlements）及隐私清单：
+脚本将输出二进制文件与全部离线只读资源（`lexicon.bin`、`grammar.gram`、`neural_lm.bin`、`english.bin`、`strokes.bin`、`variants.bin`、`symbol_hints.txt`）的 `SHA-256` 摘要（其中 `strokes.bin` 可与本仓库 [`Resources/strokes.bin`](./Resources/strokes.bin) 逐字节比对），并逐项检验动态库依赖、未定义外部符号表、签名权限（Entitlements）及隐私清单：
 
 - 最新构建实测输出见：[AUDIT_REPORT.txt](./AUDIT_REPORT.txt)
 
@@ -40,7 +40,7 @@ bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa
 - [`PrivacyInfo.xcprivacy`](./PrivacyInfo.xcprivacy)：伴侣主应用随包提交 Apple App Store 的官方隐私清单原件
 - [`Keyboard-PrivacyInfo.xcprivacy`](./Keyboard-PrivacyInfo.xcprivacy)：键盘扩展（`MossOttoKeyboardExt.appex`）随包提交 Apple App Store 的官方隐私清单原件
 - [`AUDIT_REPORT.txt`](./AUDIT_REPORT.txt)：最新发行版编译产物的 Mach-O 符号与权限自动审计记录
-- [`ThirdParty/`](./ThirdParty/)：内置开放语言数据与离线手写笔画模板（《通用规范汉字表》、`pinyin-data`、`chinese-xinhua`、`SymSpell`、`Emojibase`、`Unicode CLDR`、`AnimCJK`、`Make Me a Hanzi`）的原始许可证全文
+- [`ThirdParty/`](./ThirdParty/)：内置开放语言数据与离线手写笔画模板（《通用规范汉字表》、万象语法模型 `CC-BY-4.0`、`pinyin-data`、`chinese-xinhua`、`OpenCC`、`SymSpell`、`Emojibase`、`Unicode CLDR`、`AnimCJK`、`Make Me a Hanzi`）的原始许可证全文
 - [`Tools/build_strokes.py`](./Tools/build_strokes.py) 与 [`Resources/strokes.bin`](./Resources/strokes.bin)：依据 Arphic Public License §2(b) 公开的纯离线手写笔画模板构建脚本及只读二进制产物（10,315 条模板，可用于与 App Store / TestFlight 包内 `strokes.bin` 逐字节 SHA-256 核验）
 - [`docs/`](./docs/)：官方网站与离线一致的隐私政策、用户协议与第三方合规致谢静态页面
 
