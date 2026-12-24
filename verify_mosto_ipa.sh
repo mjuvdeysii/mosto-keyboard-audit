@@ -83,6 +83,9 @@ fi
 if [[ -f "$APPEX_DIR/neural_lm.bin" ]]; then
   echo "Offline NeuralLM SHA-256   : $(shasum -a 256 "$APPEX_DIR/neural_lm.bin" | awk '{print $1}')"
 fi
+if [[ -f "$APPEX_DIR/symbol_hints.txt" ]]; then
+  echo "Offline SymbolHints SHA-256: $(shasum -a 256 "$APPEX_DIR/symbol_hints.txt" | awk '{print $1}')"
+fi
 echo "------------------------------------------------------------------"
 
 # 1. Keyboard Extension Linked Frameworks (otool -L)

@@ -19,4 +19,6 @@ Structure and Usage in Mosto键盘:
   composed of normative dictionary headwords, all 30,895 authoritative idioms, 2016–2026 settled era vocabulary,
   national geography, healthcare, consumer & civic terms, and polyphone dual-readings.
 - Longer phrases and sentences are segmented dynamically on-device via `1..4`-character Viterbi
-  decoding with the compact 8-bit quantized `Mosto::GramV2` language model (`Keyboard/Resources/grammar.gram`).
+  decoding with the compact 8-bit quantized `Mosto::GramV2` language model (`Keyboard/Resources/grammar.gram`)
+  and the read-only non-generative `Mosto::NeuralV1` neural candidate reranker (`Keyboard/Resources/neural_lm.bin`),
+  paired with zero-copy read-only `Keyboard/Resources/symbol_hints.txt` for standard Unicode symbol hints.
