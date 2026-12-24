@@ -40,7 +40,7 @@ bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa
 - [`PrivacyInfo.xcprivacy`](./PrivacyInfo.xcprivacy)：伴侣主应用随包提交 Apple App Store 的官方隐私清单原件
 - [`Keyboard-PrivacyInfo.xcprivacy`](./Keyboard-PrivacyInfo.xcprivacy)：键盘扩展（`MossOttoKeyboardExt.appex`）随包提交 Apple App Store 的官方隐私清单原件
 - [`AUDIT_REPORT.txt`](./AUDIT_REPORT.txt)：最新发行版编译产物的 Mach-O 符号与权限自动审计记录
-- [`ThirdParty/`](./ThirdParty/)：内置开放语言数据与离线手写笔画模板（《通用规范汉字表》、万象语法模型 `CC-BY-4.0`、`pinyin-data`、`chinese-xinhua`、`OpenCC`、`SymSpell`、`Emojibase`、`Unicode CLDR`、`AnimCJK`、`Make Me a Hanzi`）的原始许可证全文
+- [`ThirdParty/`](./ThirdParty/)：内置开放语言数据与离线手写笔画模板（《通用规范汉字表》、万象语法模型 `CC-BY-4.0`、`LCCC (MIT)`、`CrossWOZ (Apache-2.0)`、`ShareGPT-ZH (Apache-2.0)`、`pinyin-data`、`chinese-xinhua`、`OpenCC`、`SymSpell`、`Emojibase`、`Unicode CLDR`、`AnimCJK`、`Make Me a Hanzi`）的原始许可证全文
 - [`Tools/build_strokes.py`](./Tools/build_strokes.py) 与 [`Resources/strokes.bin`](./Resources/strokes.bin)：依据 Arphic Public License §2(b) 公开的纯离线手写笔画模板构建脚本及只读二进制产物（10,315 条模板，可用于与 App Store / TestFlight 包内 `strokes.bin` 逐字节 SHA-256 核验）
 - [`docs/`](./docs/)：官方网站与离线一致的隐私政策、用户协议与第三方合规致谢静态页面
 
