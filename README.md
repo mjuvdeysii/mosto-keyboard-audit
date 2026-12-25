@@ -28,7 +28,7 @@ Mosto键盘是一款 **100% 本机离线运行** 的 iOS 中英文输入法（�
 bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa
 ```
 
-脚本将输出二进制文件与全部离线只读资源（`lexicon.bin`、`grammar.gram`、`neural_lm.bin`、`english.bin`、`strokes.bin`、`variants.bin`、`symbol_hints.txt`）的 `SHA-256` 摘要（其中 `strokes.bin` 可与本仓库 [`Resources/strokes.bin`](./Resources/strokes.bin) 逐字节比对），并逐项检验动态库依赖、未定义外部符号表、签名权限（Entitlements）及隐私清单：
+脚本将输出二进制文件与全部离线只读资源（`lexicon.bin`、`grammar.gram`、`neural_lm.bin`、`neural_v3.bin`、`english.bin`、`strokes.bin`、`variants.bin`、`symbol_hints.txt`）的 `SHA-256` 摘要（其中 `strokes.bin` 可与本仓库 [`Resources/strokes.bin`](./Resources/strokes.bin) 逐字节比对），并逐项检验动态库依赖、未定义外部符号表、签名权限（Entitlements）及隐私清单：
 
 - 最新构建实测输出见：[AUDIT_REPORT.txt](./AUDIT_REPORT.txt)
 
