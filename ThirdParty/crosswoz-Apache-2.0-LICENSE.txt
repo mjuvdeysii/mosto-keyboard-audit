@@ -18,6 +18,6 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 Mosto Keyboard Build-Time Usage Disclosure:
-Used strictly offline during build-time statistical aggregation and training of the
-read-only, closed-vocabulary, non-generative discriminative reranker `neural_lm.bin`
-(`Mosto::NeuralV2`). No raw dialogue text is bundled into the shipped iOS application.
+The build uses dialogue statistics and offline training for Mosto's Chinese
+ranking and composition models (NeuralV2, NeuralV3, NeuralV4, syntax and
+semantic scoring). No raw dialogue text is bundled in the iOS application.

@@ -28,7 +28,13 @@ Mosto键盘是一款 **100% 本机离线运行** 的 iOS 中英文输入法（�
 bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa
 ```
 
-脚本将输出二进制文件与全部离线只读资源（`lexicon.bin`、`grammar.gram`、`neural_lm.bin`、`neural_v3.bin`、`english.bin`、`strokes.bin`、`variants.bin`、`symbol_hints.txt`）的 `SHA-256` 摘要（其中 `strokes.bin` 可与本仓库 [`Resources/strokes.bin`](./Resources/strokes.bin) 逐字节比对），并逐项检验动态库依赖、未定义外部符号表、签名权限（Entitlements）及隐私清单：
+脚本会计算二进制文件及包内各项离线资源的 `SHA-256` 摘要，并核验动态库依赖、未定义外部符号、签名权限（Entitlements）及隐私清单。旧版安装包仅列出实际包含的资源。
+
+- 基础资源包括 `lexicon.bin`、`grammar.gram`、`neural_lm.bin`、`neural_v3.bin`、`english.bin`、`strokes.bin`、`variants.bin` 和 `symbol_hints.txt`。可将 `strokes.bin` 与本仓库的 [手写模板](./Resources/strokes.bin) 逐字节比对。
+- `neural_v4.bin` 使用 LCCC、CrossWOZ 和自建中文语料离线训练，在本机按用户按键约束组句并打分，不主动续写。
+- `syntax_v4.bin` 结合上述语料和 [jieba 0.42.1](./ThirdParty/jieba-MIT-LICENSE.txt) 的词性与词频统计。仅在构建期聚合 `dict.txt` 的数据，安装包不含该词典原文。
+- `rank_v4.bin` 使用自建候选样本训练判别排序模型，辅以 NeuralV3 分数蒸馏。ShareGPT-ZH 曾用于旧版模型，未直接用于 V4 训练。
+- `semantic_v4.bin` 由 Mosto Works 基于哈工大讯飞联合实验室（HFL）的 [MiniRBT-H256 固定版本](https://huggingface.co/hfl/minirbt-h256/tree/446e1b4012b10946f479563005700c54c9db3f7c) 修改。保留六层编码器，裁剪词表并替换逐字判错分类头，使用 LCCC、CrossWOZ 和自建合成错例继续训练。安装包仅包含按键候选判别所需的参数与映射，不含对话原文。修改声明写入模型文件头，详见 [修改说明与 Apache-2.0 许可](./ThirdParty/minirbt-h256-Apache-2.0-LICENSE.txt)。
 
 - 最新构建实测输出见：[AUDIT_REPORT.txt](./AUDIT_REPORT.txt)
 
@@ -40,7 +46,7 @@ bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa
 - [`PrivacyInfo.xcprivacy`](./PrivacyInfo.xcprivacy)：伴侣主应用随包提交 Apple App Store 的官方隐私清单原件
 - [`Keyboard-PrivacyInfo.xcprivacy`](./Keyboard-PrivacyInfo.xcprivacy)：键盘扩展（`MossOttoKeyboardExt.appex`）随包提交 Apple App Store 的官方隐私清单原件
 - [`AUDIT_REPORT.txt`](./AUDIT_REPORT.txt)：最新发行版编译产物的 Mach-O 符号与权限自动审计记录
-- [`ThirdParty/`](./ThirdParty/)：内置开放语言数据与离线手写笔画模板（《通用规范汉字表》、万象语法模型 `CC-BY-4.0`、`LCCC (MIT)`、`CrossWOZ (Apache-2.0)`、`ShareGPT-ZH (Apache-2.0)`、`pinyin-data`、`chinese-xinhua`、`OpenCC`、`SymSpell`、`Emojibase`、`Unicode CLDR`、`AnimCJK`、`Make Me a Hanzi`）的原始许可证全文
+- [`ThirdParty/`](./ThirdParty/)：开放语言数据、构建组件与离线手写笔画模板（《通用规范汉字表》、万象语法模型 `CC-BY-4.0`、`LCCC (MIT)`、`CrossWOZ (Apache-2.0)`、`ShareGPT-ZH (Apache-2.0)`、[jieba 0.42.1 (MIT)](./ThirdParty/jieba-MIT-LICENSE.txt)、[MiniRBT-H256 (Apache-2.0)](./ThirdParty/minirbt-h256-Apache-2.0-LICENSE.txt)、`pinyin-data`、`chinese-xinhua`、`OpenCC`、`SymSpell`、`Emojibase`、`Unicode CLDR`、`AnimCJK`、`Make Me a Hanzi`）的版权和许可声明
 - [`Tools/build_strokes.py`](./Tools/build_strokes.py) 与 [`Resources/strokes.bin`](./Resources/strokes.bin)：依据 Arphic Public License §2(b) 公开的纯离线手写笔画模板构建脚本及只读二进制产物（10,315 条模板，可用于与 App Store / TestFlight 包内 `strokes.bin` 逐字节 SHA-256 核验）
 - [`docs/`](./docs/)：官方网站与离线一致的隐私政策、用户协议与第三方合规致谢静态页面
 

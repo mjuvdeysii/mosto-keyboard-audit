@@ -86,6 +86,18 @@ fi
 if [[ -f "$APPEX_DIR/neural_v3.bin" ]]; then
   echo "Offline NeuralV3 SHA-256   : $(shasum -a 256 "$APPEX_DIR/neural_v3.bin" | awk '{print $1}')"
 fi
+if [[ -f "$APPEX_DIR/neural_v4.bin" ]]; then
+  echo "Offline NeuralV4 SHA-256   : $(shasum -a 256 "$APPEX_DIR/neural_v4.bin" | awk '{print $1}')"
+fi
+if [[ -f "$APPEX_DIR/syntax_v4.bin" ]]; then
+  echo "Offline SyntaxV4 SHA-256   : $(shasum -a 256 "$APPEX_DIR/syntax_v4.bin" | awk '{print $1}')"
+fi
+if [[ -f "$APPEX_DIR/rank_v4.bin" ]]; then
+  echo "Offline RankV4 SHA-256     : $(shasum -a 256 "$APPEX_DIR/rank_v4.bin" | awk '{print $1}')"
+fi
+if [[ -f "$APPEX_DIR/semantic_v4.bin" ]]; then
+  echo "Offline SemanticV4 SHA-256 : $(shasum -a 256 "$APPEX_DIR/semantic_v4.bin" | awk '{print $1}')"
+fi
 if [[ -f "$APPEX_DIR/symbol_hints.txt" ]]; then
   echo "Offline SymbolHints SHA-256: $(shasum -a 256 "$APPEX_DIR/symbol_hints.txt" | awk '{print $1}')"
 fi

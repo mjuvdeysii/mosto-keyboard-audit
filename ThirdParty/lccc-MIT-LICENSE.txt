@@ -1,6 +1,7 @@
 MIT License
 
-Copyright (c) 2020 THU-COAI (Conversational AI Group, Tsinghua University)
+Copyright (c) 2020 lemon234071
+Publisher: THU-COAI (Conversational AI Group, Tsinghua University)
 LCCC: Large-scale Cleaned Chinese Conversation Corpus
 Source: https://github.com/thu-coai/CDial-GPT · https://huggingface.co/datasets/thu-coai/lccc
 Citation: Wang et al., "A Large-Scale Chinese Short-Text Conversation Dataset", NLPCC 2020.
