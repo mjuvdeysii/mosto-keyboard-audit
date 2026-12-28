@@ -19,5 +19,7 @@ limitations under the License.
 
 Mosto Keyboard Build-Time Usage Disclosure:
 The build uses dialogue statistics and offline training for Mosto's Chinese
-ranking and composition models (NeuralV2, NeuralV3, NeuralV4, syntax and
-semantic scoring). No raw dialogue text is bundled in the iOS application.
+ranking and composition models (NeuralV2, NeuralV3, NeuralV4, syntax,
+semantic scoring, key context, syllable sequence encoding, masked
+character scoring and sentence selection). No raw dialogue text is
+bundled in the iOS application.

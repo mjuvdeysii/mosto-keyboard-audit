@@ -32,6 +32,10 @@ bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa
 
 - 基础资源包括 `lexicon.bin`、`grammar.gram`、`neural_lm.bin`、`neural_v3.bin`、`english.bin`、`strokes.bin`、`variants.bin` 和 `symbol_hints.txt`。可将 `strokes.bin` 与本仓库的 [手写模板](./Resources/strokes.bin) 逐字节比对。
 - `neural_v4.bin` 使用 LCCC、CrossWOZ 和自建中文语料离线训练，在本机按用户按键约束组句并打分，不主动续写。
+- `key_context_v4.bin` 根据当前拼写中相邻的按键评估字词搭配，`selection_v4.bin` 比较整句候选。
+- 五种拼音布局共用 `phone_v4.bin`，根据本次输入的完整音节序列判断各位置可能对应的汉字。模型采用三层 Transformer 编码器，隐藏维度 96，注意力头 4 个，前馈层维度 192。
+- Mosto Works 使用筛选后的 [LCCC](./ThirdParty/lccc-MIT-LICENSE.txt)、[CrossWOZ](./ThirdParty/crosswoz-Apache-2.0-LICENSE.txt) 和自建合成样本离线训练这三个模型。模型只随键盘扩展分发，不包含原始对话，不收集用户输入用于训练。
+- `mask_v4.bin` 来自哈工大讯飞联合实验室的 [中文 ELECTRA 小型生成器](https://huggingface.co/hfl/chinese-electra-180g-small-generator/tree/1eaae8e9a46729e458014614eedd62b1de383d48)。Mosto Works 提取 TensorFlow 模型数值参数，按语法索引裁剪并重排词表，使用同一批筛选语料和合成样本继续训练，仅在本机评估已输入候选中的字词搭配。[Google 中文 BERT](https://huggingface.co/google-bert/bert-base-chinese/tree/8f23c25b06e129b6c986331a13d8d025a92cf0ea) 只在离线蒸馏时提供训练分数，不随应用分发。两项模型均采用 Apache 2.0 许可。[修改声明](./ThirdParty/mask_v4-NOTICE.txt) 与扩展内同名文件一致，完整许可正文收录于下列 MiniRBT-H256 许可文件及应用内第三方致谢。
 - `syntax_v4.bin` 结合上述语料和 [jieba 0.42.1](./ThirdParty/jieba-MIT-LICENSE.txt) 的词性与词频统计。仅在构建期聚合 `dict.txt` 的数据，安装包不含该词典原文。
 - `rank_v4.bin` 使用自建候选样本训练判别排序模型，辅以 NeuralV3 分数蒸馏。ShareGPT-ZH 曾用于旧版模型，未直接用于 V4 训练。
 - `semantic_v4.bin` 由 Mosto Works 基于哈工大讯飞联合实验室（HFL）的 [MiniRBT-H256 固定版本](https://huggingface.co/hfl/minirbt-h256/tree/446e1b4012b10946f479563005700c54c9db3f7c) 修改。保留六层编码器，裁剪词表并替换逐字判错分类头，使用 LCCC、CrossWOZ 和自建合成错例继续训练。安装包仅包含按键候选判别所需的参数与映射，不含对话原文。修改声明写入模型文件头，详见 [修改说明与 Apache-2.0 许可](./ThirdParty/minirbt-h256-Apache-2.0-LICENSE.txt)。
@@ -46,7 +50,7 @@ bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa
 - [`PrivacyInfo.xcprivacy`](./PrivacyInfo.xcprivacy)：伴侣主应用随包提交 Apple App Store 的官方隐私清单原件
 - [`Keyboard-PrivacyInfo.xcprivacy`](./Keyboard-PrivacyInfo.xcprivacy)：键盘扩展（`MossOttoKeyboardExt.appex`）随包提交 Apple App Store 的官方隐私清单原件
 - [`AUDIT_REPORT.txt`](./AUDIT_REPORT.txt)：最新发行版编译产物的 Mach-O 符号与权限自动审计记录
-- [`ThirdParty/`](./ThirdParty/)：开放语言数据、构建组件与离线手写笔画模板（《通用规范汉字表》、万象语法模型 `CC-BY-4.0`、`LCCC (MIT)`、`CrossWOZ (Apache-2.0)`、`ShareGPT-ZH (Apache-2.0)`、[jieba 0.42.1 (MIT)](./ThirdParty/jieba-MIT-LICENSE.txt)、[MiniRBT-H256 (Apache-2.0)](./ThirdParty/minirbt-h256-Apache-2.0-LICENSE.txt)、`pinyin-data`、`chinese-xinhua`、`OpenCC`、`SymSpell`、`Emojibase`、`Unicode CLDR`、`AnimCJK`、`Make Me a Hanzi`）的版权和许可声明
+- [`ThirdParty/`](./ThirdParty/)：开放语言数据、构建组件与离线手写笔画模板（《通用规范汉字表》、万象语法模型 `CC-BY-4.0`、`LCCC (MIT)`、`CrossWOZ (Apache-2.0)`、`ShareGPT-ZH (Apache-2.0)`、[jieba 0.42.1 (MIT)](./ThirdParty/jieba-MIT-LICENSE.txt)、[MiniRBT-H256 (Apache-2.0)](./ThirdParty/minirbt-h256-Apache-2.0-LICENSE.txt)、[中文 ELECTRA 和 BERT（Apache-2.0）](./ThirdParty/mask_v4-NOTICE.txt)、`pinyin-data`、`chinese-xinhua`、`OpenCC`、`SymSpell`、`Emojibase`、`Unicode CLDR`、`AnimCJK`、`Make Me a Hanzi`）的版权和许可声明
 - [`Tools/build_strokes.py`](./Tools/build_strokes.py) 与 [`Resources/strokes.bin`](./Resources/strokes.bin)：依据 Arphic Public License §2(b) 公开的纯离线手写笔画模板构建脚本及只读二进制产物（10,315 条模板，可用于与 App Store / TestFlight 包内 `strokes.bin` 逐字节 SHA-256 核验）
 - [`docs/`](./docs/)：官方网站与离线一致的隐私政策、用户协议与第三方合规致谢静态页面
 

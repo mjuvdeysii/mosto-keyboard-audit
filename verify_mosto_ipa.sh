@@ -98,6 +98,38 @@ fi
 if [[ -f "$APPEX_DIR/semantic_v4.bin" ]]; then
   echo "Offline SemanticV4 SHA-256 : $(shasum -a 256 "$APPEX_DIR/semantic_v4.bin" | awk '{print $1}')"
 fi
+# These assets arrived together in build 1041. Older versions ship none.
+build="$(plutil -extract CFBundleVersion raw -o - "$APPEX_DIR/Info.plist" 2>/dev/null || true)"
+if [[ "$build" == 1041 || -e "$APPEX_DIR/key_context_v4.bin" || -e "$APPEX_DIR/selection_v4.bin" ||
+      -e "$APPEX_DIR/phone_v4.bin" || -e "$APPEX_DIR/mask_v4.bin" ]]; then
+  verify_v4_model() {
+    local name="$1" label="$2" magic="$3" bytes="$4" path="$APPEX_DIR/$1.bin"
+    shift 4
+    # Both supported macOS architectures use little-endian UInt32 fields.
+    if [[ ! -f "$path" || -L "$path" ]] || [[ "$(wc -c < "$path")" -ne "$bytes" ]] ||
+       ! printf '%s\0\0\0' "$magic" | head -c 16 | cmp -s - <(head -c 16 "$path") ||
+       [[ "$(od -v -An -j 16 -N "$(($# * 4))" -tu4 "$path" | xargs)" != "$*" ]]; then
+      fail "keyboard.$name" "missing or invalid model header or length"
+      return
+    fi
+    if [[ -n "$APP_DIR" && -e "$APP_DIR/$name.bin" ]]; then
+      fail "companion.$name" "duplicate keyboard resource"
+    fi
+    printf 'Offline %-12s SHA-256: %s\n' "$label" "$(shasum -a 256 "$path" | awk '{print $1}')"
+  }
+  verify_v4_model key_context_v4 KeyContextV4 Mosto::KeyCtxV4 1499384 2 6898 6900 64 21642 85000000 81 729 6561
+  verify_v4_model phone_v4 PhoneV4 Mosto::PhoneV4 3974024 1 1024 6898 18 96 3 4 192 0 0 0 0
+  verify_v4_model selection_v4 SelectionV4 Mosto::SelectV4 7448 1 56
+  verify_v4_model mask_v4 MaskV4 Mosto::MaskV4 6040328 1 6898 6901 128 22 64 12 1 256 0 0 0
+  notice="$APPEX_DIR/mask_v4-NOTICE.txt"
+  if [[ ! -f "$notice" || -L "$notice" ]] ||
+     ! grep -Fq 'Modified by Mosto Works from hfl/chinese-electra-180g-small-generator' "$notice" ||
+     ! grep -Fq 'google-bert/bert-base-chinese' "$notice"; then
+    fail "keyboard.mask_v4" "missing model modification notice"
+  else
+    echo "Offline MaskNotice SHA-256 : $(shasum -a 256 "$notice" | awk '{print $1}')"
+  fi
+fi
 if [[ -f "$APPEX_DIR/symbol_hints.txt" ]]; then
   echo "Offline SymbolHints SHA-256: $(shasum -a 256 "$APPEX_DIR/symbol_hints.txt" | awk '{print $1}')"
 fi
