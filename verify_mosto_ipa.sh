@@ -98,16 +98,23 @@ fi
 if [[ -f "$APPEX_DIR/semantic_v4.bin" ]]; then
   echo "Offline SemanticV4 SHA-256 : $(shasum -a 256 "$APPEX_DIR/semantic_v4.bin" | awk '{print $1}')"
 fi
-# These assets arrived together in build 1041. Older versions ship none.
+# Earlier builds lack one or both groups. Enforce a complete set on 1.2.1
+# even if every new file was accidentally omitted from Copy Bundle Resources.
 build="$(plutil -extract CFBundleVersion raw -o - "$APPEX_DIR/Info.plist" 2>/dev/null || true)"
-if [[ "$build" == 1041 || -e "$APPEX_DIR/key_context_v4.bin" || -e "$APPEX_DIR/selection_v4.bin" ||
+version="$(plutil -extract CFBundleShortVersionString raw -o - "$APPEX_DIR/Info.plist" 2>/dev/null || true)"
+has_lattice=0
+if [[ "$version" == 1.2.1 || -e "$APPEX_DIR/lattice_v4.bin" || -e "$APPEX_DIR/choice_v4.bin" ||
+      ( "$build" =~ ^[1-9][0-9]*$ && "$build" -ge 1042 ) ]]; then
+  has_lattice=1
+fi
+if [[ "$has_lattice" == 1 || "$build" == 1041 || -e "$APPEX_DIR/key_context_v4.bin" || -e "$APPEX_DIR/selection_v4.bin" ||
       -e "$APPEX_DIR/phone_v4.bin" || -e "$APPEX_DIR/mask_v4.bin" ]]; then
   verify_v4_model() {
     local name="$1" label="$2" magic="$3" bytes="$4" path="$APPEX_DIR/$1.bin"
     shift 4
     # Both supported macOS architectures use little-endian UInt32 fields.
     if [[ ! -f "$path" || -L "$path" ]] || [[ "$(wc -c < "$path")" -ne "$bytes" ]] ||
-       ! printf '%s\0\0\0' "$magic" | head -c 16 | cmp -s - <(head -c 16 "$path") ||
+       ! printf '%s\0\0\0\0' "$magic" | head -c 16 | cmp -s - <(head -c 16 "$path") ||
        [[ "$(od -v -An -j 16 -N "$(($# * 4))" -tu4 "$path" | xargs)" != "$*" ]]; then
       fail "keyboard.$name" "missing or invalid model header or length"
       return
@@ -121,6 +128,10 @@ if [[ "$build" == 1041 || -e "$APPEX_DIR/key_context_v4.bin" || -e "$APPEX_DIR/s
   verify_v4_model phone_v4 PhoneV4 Mosto::PhoneV4 3974024 1 1024 6898 18 96 3 4 192 0 0 0 0
   verify_v4_model selection_v4 SelectionV4 Mosto::SelectV4 7448 1 56
   verify_v4_model mask_v4 MaskV4 Mosto::MaskV4 6040328 1 6898 6901 128 22 64 12 1 256 0 0 0
+  if [[ "$has_lattice" == 1 ]]; then
+    verify_v4_model lattice_v4 LatticeV4 Mosto::LatV4 2004624 1 1024 6898 48 96 6 1 2 3 4 2 1
+    verify_v4_model choice_v4 ChoiceV4 Mosto::ChoiceV4 8472 1 64
+  fi
   notice="$APPEX_DIR/mask_v4-NOTICE.txt"
   if [[ ! -f "$notice" || -L "$notice" ]] ||
      ! grep -Fq 'Modified by Mosto Works from hfl/chinese-electra-180g-small-generator' "$notice" ||

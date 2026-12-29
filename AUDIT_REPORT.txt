@@ -2,8 +2,8 @@
  Mosto键盘 (Mosto Works) — Independent Binary Zero-Network Audit
 ==================================================================
 Audited Keyboard Extension : MossOttoKeyboard.app/PlugIns/MossOttoKeyboardExt.appex/MossOttoKeyboardExt
-Keyboard Binary SHA-256    : df6943f72557d04debb8074d4e0b0cbe09857db60b7319ff15a470eb55613472
-Companion App SHA-256      : 13010a126e7496f6104aeef9a9267108ab2b6041feba416bb369f798c5362f90
+Keyboard Binary SHA-256    : 4589cf20043c8fd3b33fd2d557e5dcbf682dee00cdadb8ea33648e60c312345f
+Companion App SHA-256      : 66e4163f60678e980b7e79b7d8953cbac93c17968cac4b9b49d3f90a872e4550
 Offline Lexicon SHA-256    : 547e3e8544a76eb487626c87c971146737e1f374e73e5291cee344354331325a
 Offline Grammar SHA-256    : 8afe3a20883c5efedf7a778d157cda5b997bd307a794018a6e8d823843ec3713
 Offline English SHA-256    : f196730ccd964ad02e8b7933d36154f256f76f7a486f6cd00a70584033fe2a08
@@ -14,11 +14,13 @@ Offline NeuralV3 SHA-256   : 911d8e387d7d83f34547aa1d52a259391cfb1089c66d946b88f
 Offline NeuralV4 SHA-256   : f47e6d3a51c797bf7440f8b25adf6eeccb8dde9d7da91a5cba89637c623472e4
 Offline SyntaxV4 SHA-256   : ccfaa851238ef112d4dcdc28ea342a0b7920362e94a956874e34c93acd48ba54
 Offline RankV4 SHA-256     : 3b17c1af17888747459296d070789513e64e6e8eaf22f3687fa5793273ac221c
-Offline SemanticV4 SHA-256 : f74b10a0fcdf518fe6e8da626c62c31f98be4361e65120f77e605d6c2bb15c4a
+Offline SemanticV4 SHA-256 : e39c1f97541a8cf8736063e263dc4e6a9a365869ce1204d523166522429de190
 Offline KeyContextV4 SHA-256: 537e9581a603ea40f4e59e24fcd8f86894b3777037219b7a28d5d22ce6422830
 Offline PhoneV4      SHA-256: 53821b29b15c78b832426d36cedab6641771cedf8625fbf4ccb321705c664d61
 Offline SelectionV4  SHA-256: d9a8c2a72e7e5e56af5f2631ba36ca4ba43d5783d2973c0af0ed053180b7e2ca
 Offline MaskV4       SHA-256: 77ceb4c4b7707ddb5b9bcf76c368ff9e73d42f6eb1df659796640d19965ed399
+Offline LatticeV4    SHA-256: ab74a5faa943aaa2cc6fe7ab97bf828aebd93ef93ca17789743c79b830afb38b
+Offline ChoiceV4     SHA-256: 7a50ea2eced3ab9c2385e96126c6a124a47e32049109501ccaa9e966880670f4
 Offline MaskNotice SHA-256 : 52244cbd3b9bde769114f8d81559ac6cd1b2cb97cd01983d3576e30b48a3f8fc
 Offline SymbolHints SHA-256: 5b8113a764d40164efc1de181903bf6daad62a7056caa0f142d950fd1f7a93d4
 ------------------------------------------------------------------
