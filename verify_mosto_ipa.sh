@@ -131,6 +131,9 @@ if [[ "$has_lattice" == 1 || "$build" == 1041 || -e "$APPEX_DIR/key_context_v4.b
   if [[ "$has_lattice" == 1 ]]; then
     verify_v4_model lattice_v4 LatticeV4 Mosto::LatV4 2004624 1 1024 6898 48 96 6 1 2 3 4 2 1
     verify_v4_model choice_v4 ChoiceV4 Mosto::ChoiceV4 8472 1 64
+    if [[ -e "$APPEX_DIR/duel_v4.bin" || ( "$build" =~ ^[1-9][0-9]*$ && "$build" -ge 1043 ) ]]; then
+      verify_v4_model duel_v4 DuelV4 Mosto::DuelV4 4376 1 32
+    fi
   fi
   notice="$APPEX_DIR/mask_v4-NOTICE.txt"
   if [[ ! -f "$notice" || -L "$notice" ]] ||
