@@ -109,6 +109,27 @@ if [[ "$version" == 1.2.1 || -e "$APPEX_DIR/lattice_v4.bin" || -e "$APPEX_DIR/ch
 fi
 if [[ "$has_lattice" == 1 || "$build" == 1041 || -e "$APPEX_DIR/key_context_v4.bin" || -e "$APPEX_DIR/selection_v4.bin" ||
       -e "$APPEX_DIR/phone_v4.bin" || -e "$APPEX_DIR/mask_v4.bin" ]]; then
+  verify_reading_decisions() {
+    # v3 tails are bias[32], input[96][32], output[32], twice. Inspect the
+    # Float32 magnitude bits directly so od decimal rounding cannot hide a
+    # boundary error. 0x43000000 is +128. Both signs of zero count as zero.
+    od -v -An -j 3960604 -N 25088 -tu4 "$1" | LC_ALL=C awk '
+      {
+        for (i = 1; i <= NF; i++) {
+          magnitude = $i % 2147483648
+          if (magnitude >= 1124073472) exit 1
+          slot = n % 3136
+          if (slot >= 32 && slot < 3104 && magnitude) hasInput = 1
+          if (slot >= 3104 && magnitude) hasOutput = 1
+          if (slot == 3135) {
+            if (!hasInput || !hasOutput) exit 1
+            hasInput = hasOutput = 0
+          }
+          n++
+        }
+      }
+      END { if (n != 6272) exit 1 }'
+  }
   verify_v4_model() {
     local name="$1" label="$2" magic="$3" bytes="$4" path="$APPEX_DIR/$1.bin"
     shift 4
@@ -121,6 +142,10 @@ if [[ "$has_lattice" == 1 || "$build" == 1041 || -e "$APPEX_DIR/key_context_v4.b
     fi
     if [[ -n "$APP_DIR" && -e "$APP_DIR/$name.bin" ]]; then
       fail "companion.$name" "duplicate keyboard resource"
+    fi
+    if [[ "$name" == reading_v4 && "$1" == 3 ]] && ! verify_reading_decisions "$path"; then
+      fail "keyboard.$name" "invalid or empty reading decision weights"
+      return
     fi
     printf 'Offline %-12s SHA-256: %s\n' "$label" "$(shasum -a 256 "$path" | awk '{print $1}')"
   }
@@ -135,7 +160,11 @@ if [[ "$has_lattice" == 1 || "$build" == 1041 || -e "$APPEX_DIR/key_context_v4.b
       verify_v4_model duel_v4 DuelV4 Mosto::DuelV4 4376 1 32
     fi
     if [[ -e "$APPEX_DIR/reading_v4.bin" || ( "$build" =~ ^[1-9][0-9]*$ && "$build" -ge 1044 ) ]]; then
-      if [[ "$build" =~ ^[1-9][0-9]*$ && "$build" -ge 1045 ]]; then
+      # 1050 and 1051 share a marketing version. Only the build identifies
+      # whether the complete v2 or v3 reading graph belongs in this archive.
+      if [[ "$build" =~ ^[1-9][0-9]*$ && "$build" -ge 1051 ]]; then
+        verify_v4_model reading_v4 ReadingV4 Mosto::ReadV4 3985692 3 414 96 2
+      elif [[ "$build" =~ ^[1-9][0-9]*$ && "$build" -ge 1045 ]]; then
         verify_v4_model reading_v4 ReadingV4 Mosto::ReadV4 3973148 2 414 96 2
       else
         verify_v4_model reading_v4 ReadingV4 Mosto::ReadV4 471192 1 414 96 2
