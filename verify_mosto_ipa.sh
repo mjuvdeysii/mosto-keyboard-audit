@@ -103,7 +103,8 @@ fi
 build="$(plutil -extract CFBundleVersion raw -o - "$APPEX_DIR/Info.plist" 2>/dev/null || true)"
 version="$(plutil -extract CFBundleShortVersionString raw -o - "$APPEX_DIR/Info.plist" 2>/dev/null || true)"
 has_lattice=0
-if [[ "$version" == 1.2.1 || -e "$APPEX_DIR/lattice_v4.bin" || -e "$APPEX_DIR/choice_v4.bin" ||
+if [[ "$version" == 1.2.1 || "$version" == 1.3.4 || -e "$APPEX_DIR/lattice_v4.bin" || -e "$APPEX_DIR/choice_v4.bin" ||
+      -e "$APPEX_DIR/lead_v4.bin" ||
       ( "$build" =~ ^[1-9][0-9]*$ && "$build" -ge 1042 ) ]]; then
   has_lattice=1
 fi
@@ -130,6 +131,26 @@ if [[ "$has_lattice" == 1 || "$build" == 1041 || -e "$APPEX_DIR/key_context_v4.b
       }
       END { if (n != 6272) exit 1 }'
   }
+  verify_lead_calibration() {
+    local path="$1" expected stored
+    expected="$(head -c 1152 "$path" | shasum -a 256 | awk '{print $1}')"
+    stored="$(od -v -An -j 1152 -N 32 -tx1 "$path" | tr -d '[:space:]')"
+    [[ "$expected" == "$stored" ]] || return 1
+    # The two output vectors must both be nonempty. Inspect Float32 bits
+    # before conversion, just as for the reading decisions above.
+    od -v -An -j 32 -N 1120 -tu4 "$path" | LC_ALL=C awk '
+      {
+        for (i = 1; i <= NF; i++) {
+          magnitude = $i % 2147483648
+          if (magnitude >= 1124073472) exit 1
+          if (n >= 8 && n < 264 && magnitude) inputs = 1
+          if (n >= 264 && n < 272 && magnitude) first = 1
+          if (n >= 272 && magnitude) second = 1
+          n++
+        }
+      }
+      END { if (n != 280 || !inputs || !first || !second) exit 1 }'
+  }
   verify_v4_model() {
     local name="$1" label="$2" magic="$3" bytes="$4" path="$APPEX_DIR/$1.bin"
     shift 4
@@ -142,6 +163,10 @@ if [[ "$has_lattice" == 1 || "$build" == 1041 || -e "$APPEX_DIR/key_context_v4.b
     fi
     if [[ -n "$APP_DIR" && -e "$APP_DIR/$name.bin" ]]; then
       fail "companion.$name" "duplicate keyboard resource"
+    fi
+    if [[ "$name" == lead_v4 ]] && ! verify_lead_calibration "$path"; then
+      fail "keyboard.$name" "invalid digest or empty lead calibration weights"
+      return
     fi
     if [[ "$name" == reading_v4 && "$1" == 3 ]] && ! verify_reading_decisions "$path"; then
       fail "keyboard.$name" "invalid or empty reading decision weights"
@@ -158,6 +183,9 @@ if [[ "$has_lattice" == 1 || "$build" == 1041 || -e "$APPEX_DIR/key_context_v4.b
     verify_v4_model choice_v4 ChoiceV4 Mosto::ChoiceV4 8472 1 64
     if [[ -e "$APPEX_DIR/duel_v4.bin" || ( "$build" =~ ^[1-9][0-9]*$ && "$build" -ge 1043 ) ]]; then
       verify_v4_model duel_v4 DuelV4 Mosto::DuelV4 4376 1 32
+    fi
+    if [[ "$version" == 1.3.4 || -e "$APPEX_DIR/lead_v4.bin" || ( "$build" =~ ^[1-9][0-9]*$ && "$build" -ge 1057 ) ]]; then
+      verify_v4_model lead_v4 LeadV4 Mosto::LeadV4 1184 1 32 8 2
     fi
     if [[ -e "$APPEX_DIR/reading_v4.bin" || ( "$build" =~ ^[1-9][0-9]*$ && "$build" -ge 1044 ) ]]; then
       # 1050 and 1051 share a marketing version. Only the build identifies

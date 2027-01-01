@@ -37,6 +37,7 @@ bash verify_mosto_ipa.sh /path/to/MossOttoKeyboard.ipa
 - `lattice_v4.bin` 直接从拼写按键中判断音节边界和可能的汉字，`choice_v4.bin` 比较同一串按键对应的整句候选，参与候选排序。
 - `reading_v4.bin` 根据按键判断音节边界和可能的读音，结合相邻汉字的搭配和整句语境比较同码候选。
 - `duel_v4.bin` 结合改动位置和前后文，比较同一串按键的两种完整读法。
+- `lead_v4.bin` 在九宫格中比较同一串按键对应的完整候选，辅助判断是否调整首选。这组离线训练的独立权重从构建 1057 起随键盘扩展分发。
 - Mosto Works 使用筛选后的 [LCCC](./ThirdParty/lccc-MIT-LICENSE.txt)、[CrossWOZ](./ThirdParty/crosswoz-Apache-2.0-LICENSE.txt) 和自建中文组合样本离线训练上述模型。整句排序训练还会比较键盘对合成输入给出的不同候选。模型只随键盘扩展分发，不包含原始对话，不收集用户输入用于训练。
 - `mask_v4.bin` 来自哈工大讯飞联合实验室的 [中文 ELECTRA 小型生成器](https://huggingface.co/hfl/chinese-electra-180g-small-generator/tree/1eaae8e9a46729e458014614eedd62b1de383d48)。Mosto Works 提取 TensorFlow 模型数值参数，按语法索引裁剪并重排词表，使用同一批筛选语料和合成样本继续训练，仅在本机评估已输入候选中的字词搭配。[Google 中文 BERT](https://huggingface.co/google-bert/bert-base-chinese/tree/8f23c25b06e129b6c986331a13d8d025a92cf0ea) 只在离线蒸馏时提供训练分数，不随应用分发。两项模型均采用 Apache 2.0 许可。[修改声明](./ThirdParty/mask_v4-NOTICE.txt) 与扩展内同名文件一致，完整许可正文收录于下列 MiniRBT-H256 许可文件及应用内第三方致谢。
 - `syntax_v4.bin` 结合上述语料和 [jieba 0.42.1](./ThirdParty/jieba-MIT-LICENSE.txt) 的词性与词频统计。仅在构建期聚合 `dict.txt` 的数据，安装包不含该词典原文。
